@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMER Weekly Wrap – April 29, 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Calibri',Arial,sans-serif;background:#f5f7f9;color:#111111;font-size:14px;}
+.hdr{background:#2BBDB8;color:#FFFFFF;padding:14px 28px;}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px;}
+.hdr-title{font-size:18px;font-weight:700;margin-top:3px;}
+.hdr-sub{font-size:12px;color:rgba(255,255,255,.75);margin-top:2px;}
+.tabs{background:#FFFFFF;padding:0 28px;display:flex;border-bottom:2px solid #e5e7eb;overflow-x:auto;}
+.tab-btn{padding:10px 18px;background:transparent;border:none;border-bottom:3px solid transparent;
+  color:#6b7280;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+  margin-bottom:-2px;white-space:nowrap;transition:color .15s,border-color .15s;}
+.tab-btn:hover{color:#2BBDB8;}
+.tab-btn.active{color:#2BBDB8;border-bottom-color:#2BBDB8;}
+.tc{display:none;padding:20px 28px;}
+.tc.active{display:block;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px;}
+.kpi{background:#FFFFFF;border-radius:8px;padding:13px 15px;border-left:4px solid #2BBDB8;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.kpi.warn{border-left-color:#f59e0b;}.kpi.bad{border-left-color:#ef4444;}
+.kpi .lbl{font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.kpi .val{font-size:23px;font-weight:800;color:#111111;line-height:1.1;}
+.kpi .sub{font-size:11px;color:#9ca3af;margin-top:2px;}
+.sh{font-size:11px;font-weight:700;color:#2BBDB8;text-transform:uppercase;letter-spacing:.6px;
+     margin:16px 0 8px;padding-bottom:4px;border-bottom:1.5px solid #2BBDB8;}
+.card{background:#FFFFFF;border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+table{width:100%;border-collapse:collapse;background:#FFFFFF;border-radius:8px;overflow:hidden;
+       box-shadow:0 1px 3px rgba(0,0,0,.06);font-size:13px;}
+th{background:#2BBDB8;color:#FFFFFF;padding:8px 11px;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;text-align:center;}
+th:first-child{text-align:left;}
+td{padding:6px 11px;border-bottom:1px solid #f0f0f0;text-align:center;}
+td:first-child{text-align:left;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#fafcfc;}
+.grp-hdr td{background:#D6F2F1!important;font-weight:700;font-size:11px;color:#111111;
+             text-transform:uppercase;letter-spacing:.3px;text-align:left!important;}
+.g{background:#d1fae5!important;color:#065f46;font-weight:700;}
+.y{background:#fef3c7!important;color:#92400e;font-weight:700;}
+.r{background:#fee2e2!important;color:#991b1b;font-weight:700;}
+.ptq-wrap{background:#FFFFFF;border-radius:8px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px;}
+.ptq-legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;}
+.ptq-dot{width:11px;height:11px;border-radius:2px;flex-shrink:0;}
+.case-row{display:flex;justify-content:space-between;align-items:center;
+           padding:5px 0;border-bottom:1px solid #f5f5f5;font-size:13px;}
+.case-row:last-child{border-bottom:none;}
+.case-amt{font-weight:700;color:#2BBDB8;margin-left:10px;white-space:nowrap;}
+.case-meta{font-size:11px;color:#9ca3af;}
+.fr{display:flex;gap:10px;margin-bottom:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:#6b7280;}
+.fr input,.fr select{padding:5px 9px;border:1px solid #e5e7eb;border-radius:6px;font-size:12px;font-family:inherit;outline:none;}
+.fr input:focus,.fr select:focus{border-color:#2BBDB8;}
+.src{font-size:11px;color:#9ca3af;margin-top:8px;padding:5px 10px;background:#f9fafb;
+      border-radius:4px;border-left:3px solid #2BBDB8;}
+.sf-bar{display:flex;height:26px;border-radius:5px;overflow:hidden;margin-bottom:6px;}
+.sf-seg{display:flex;align-items:center;justify-content:center;font-size:11px;color:#FFFFFF;
+         font-weight:600;white-space:nowrap;overflow:hidden;padding:0 5px;}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="logo">Meltwater</div>
+  <div class="hdr-title">AMER Weekly Wrap</div>
+  <div class="hdr-sub">April 29, 2026 &nbsp;·&nbsp; Wellford Gould, Director Revenue Operations</div>
+</div>
+<div class="tabs">
+  <button class="tab-btn active" onclick="show('ed',this)">ED View</button>
+  <button class="tab-btn" onclick="show('ptq',this)">Path to Quota</button>
+  <button class="tab-btn" onclick="show('ov',this)">Overview Metrics</button>
+  <button class="tab-btn" onclick="show('rd',this)">Rep Breakdown (Dept)</button>
+  <button class="tab-btn" onclick="show('ro',this)">Rep Breakdown (Office)</button>
+  <button class="tab-btn" onclick="show('nh',this)">New Hires</button>
+</div>
+<div id="ed" class="tc active">
+<div class="kpi-row">
+  <div class="kpi"><div class="lbl">Quota Credit Closed</div><div class="val">$1.7M</div><div class="sub">QTD This Quarter</div></div>
+  <div class="kpi"><div class="lbl">Weighted Forecast</div><div class="val">$7.1M</div><div class="sub">Sales + Wtd Pipeline</div></div>
+  <div class="kpi warn"><div class="lbl">Pipeline (Weighted)</div><div class="val">$5.4M</div><div class="sub">Commit + Strong + FL</div></div>
+  <div class="kpi"><div class="lbl">Top MD Attainment</div><div class="val">32%</div><div class="sub">Growth SMB East</div></div>
+  <div class="kpi bad"><div class="lbl">Lowest MD Attainment</div><div class="val">3%</div><div class="sub">CA Atlanta</div></div>
+</div>
+<div class="sh">Weighted Forecast by Stage</div>
+<div class="card" style="margin-bottom:16px;">
+<div class="sf-bar"><div class="sf-seg" style="width:27.9%;background:#1e40af;">Closed $2.0M</div><div class="sf-seg" style="width:9.4%;background:#2BBDB8;">Commit $677k</div><div class="sf-seg" style="width:25.1%;background:#38bdf8;">Strong $1.8M</div><div class="sf-seg" style="width:37.6%;background:#bfdbfe;">Feeling Lucky $2.7M</div></div><div style="display:flex;gap:16px;font-size:11px;color:#6b7280;"><span><span style="display:inline-block;width:10px;height:10px;background:#1e40af;border-radius:2px;vertical-align:middle;margin-right:3px;"></span>Closed: $2.0M</span><span><span style="display:inline-block;width:10px;height:10px;background:#2BBDB8;border-radius:2px;vertical-align:middle;margin-right:3px;"></span>Commit: $677k</span><span><span style="display:inline-block;width:10px;height:10px;background:#38bdf8;border-radius:2px;vertical-align:middle;margin-right:3px;"></span>Strong: $1.8M</span><span><span style="display:inline-block;width:10px;height:10px;background:#bfdbfe;border-radius:2px;vertical-align:middle;margin-right:3px;"></span>Feeling Lucky: $2.7M</span></div>
+</div>
+<div class="two-col">
+<div>
+<div class="sh">AD Quota Attainment <span style="font-size:10px;color:#9ca3af;font-weight:400;text-transform:none;">· Salesforce ED View</span></div>
+<table>
+<thead><tr><th>AD</th><th>Att%</th></tr></thead><tbody>
+<tr><td><strong>Todd Hansen</strong></td><td class="g">29%</td></tr>
+<tr><td><strong>Elizabeth Schantz</strong></td><td class="g">26%</td></tr>
+<tr><td><strong>Kelly McKenna</strong></td><td class="y">19%</td></tr>
+<tr><td><strong>Nick Norwood</strong></td><td class="r">14%</td></tr>
+<tr><td><strong>Madeleine Clark</strong></td><td class="r">13%</td></tr>
+</tbody></table>
+</div>
+<div>
+<div class="sh">MD Quota Attainment <span style="font-size:10px;color:#9ca3af;font-weight:400;text-transform:none;">· AMER Weekly Analysis Google Sheet</span></div>
+<table>
+<thead><tr><th>MD</th><th>Office</th><th>Sales</th><th>Quota</th><th>Att%</th></tr></thead><tbody>
+<tr><td><strong>Carly Copelovitch</strong></td><td style="color:#9ca3af;font-size:12px;">Growth SMB East</td><td>$271k</td><td>$861k</td><td class="g">32%</td></tr>
+<tr><td><strong>Daniela Avella</strong></td><td style="color:#9ca3af;font-size:12px;">Growth Miami</td><td>$134k</td><td>$471k</td><td class="g">29%</td></tr>
+<tr><td><strong>Elizabeth Schantz</strong></td><td style="color:#9ca3af;font-size:12px;">ECS</td><td>$347k</td><td>$1.3M</td><td class="g">26%</td></tr>
+<tr><td><strong>Tate Abernathy</strong></td><td style="color:#9ca3af;font-size:12px;">Growth SMB West</td><td>$236k</td><td>$1.1M</td><td class="y">22%</td></tr>
+<tr><td><strong>Matt Egel</strong></td><td style="color:#9ca3af;font-size:12px;">Growth ATX & Chicago</td><td>$189k</td><td>$912k</td><td class="y">21%</td></tr>
+<tr><td><strong>Joseph Moschetta</strong></td><td style="color:#9ca3af;font-size:12px;">CA Miami</td><td>$102k</td><td>$492k</td><td class="y">21%</td></tr>
+<tr><td><strong>Bianca Falconi</strong></td><td style="color:#9ca3af;font-size:12px;">CA GB - South</td><td>$119k</td><td>$680k</td><td class="y">18%</td></tr>
+<tr><td><strong>Jack Fitzgerald</strong></td><td style="color:#9ca3af;font-size:12px;">CA Chicago</td><td>$152k</td><td>$825k</td><td class="y">18%</td></tr>
+<tr><td><strong>Monica Sampogna</strong></td><td style="color:#9ca3af;font-size:12px;">Growth Toronto</td><td>$63k</td><td>$357k</td><td class="y">18%</td></tr>
+<tr><td><strong>Baela Savioz</strong></td><td style="color:#9ca3af;font-size:12px;">CA Comm - West</td><td>$110k</td><td>$680k</td><td class="y">16%</td></tr>
+<tr><td><strong>Sierra Koehler</strong></td><td style="color:#9ca3af;font-size:12px;">Growth NYC & DC</td><td>$107k</td><td>$912k</td><td class="r">12%</td></tr>
+<tr><td><strong>Burke Robertson</strong></td><td style="color:#9ca3af;font-size:12px;">CA Charlotte</td><td>$76k</td><td>$623k</td><td class="r">12%</td></tr>
+<tr><td><strong>Melissa Castro</strong></td><td style="color:#9ca3af;font-size:12px;">CA Maple</td><td>$49k</td><td>$479k</td><td class="r">10%</td></tr>
+<tr><td><strong>Jessica Schnabel</strong></td><td style="color:#9ca3af;font-size:12px;">CA GB - North</td><td>$44k</td><td>$667k</td><td class="r">7%</td></tr>
+<tr><td><strong>Nathan Yeung</strong></td><td style="color:#9ca3af;font-size:12px;">CA Broadway</td><td>$52k</td><td>$750k</td><td class="r">7%</td></tr>
+<tr><td><strong>Ryan Douglas</strong></td><td style="color:#9ca3af;font-size:12px;">CA Toronto</td><td>$30k</td><td>$533k</td><td class="r">6%</td></tr>
+<tr><td><strong>Dominic Farina</strong></td><td style="color:#9ca3af;font-size:12px;">CA Comm - East</td><td>$35k</td><td>$680k</td><td class="r">5%</td></tr>
+<tr><td><strong>Brett Bilcheck</strong></td><td style="color:#9ca3af;font-size:12px;">CA Vice</td><td>$25k</td><td>$574k</td><td class="r">4%</td></tr>
+<tr><td><strong>Ramtin Habibi</strong></td><td style="color:#9ca3af;font-size:12px;">CA Atlanta</td><td>$14k</td><td>$525k</td><td class="r">3%</td></tr>
+</tbody></table>
+<div class="src">Sales ÷ Quota per office from the Path to Quota tab of the Google Sheet, mapped to each MD using the established MD → Office list.</div>
+</div>
+</div>
+<div class="sh" style="margin-top:18px;">Weekly Activity & Performance Trends <span style="font-size:10px;color:#9ca3af;font-weight:400;text-transform:none;">· Approximate — update from Salesforce weekly views each session</span></div>
+<div class="three-col" style="margin-bottom:16px;">
+<div style="background:#FFFFFF;border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);"><div style="font-size:11px;font-weight:700;color:#111111;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">Demos / Rep / Week</div><div style="margin-bottom:8px;"><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#2BBDB8;border-radius:2px;"></span>Avg Demos/Rep</span></div><svg viewBox="0 0 480 155" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:155px;display:block;">
+<line x1="46" y1="121.0" x2="468" y2="121.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="125.0" text-anchor="end" font-size="9" fill="#9ca3af">1.5</text>
+<line x1="46" y1="95.2" x2="468" y2="95.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="99.2" text-anchor="end" font-size="9" fill="#9ca3af">2.2</text>
+<line x1="46" y1="69.5" x2="468" y2="69.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="73.5" text-anchor="end" font-size="9" fill="#9ca3af">3.0</text>
+<line x1="46" y1="43.8" x2="468" y2="43.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="47.8" text-anchor="end" font-size="9" fill="#9ca3af">3.8</text>
+<line x1="46" y1="18.0" x2="468" y2="18.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="22.0" text-anchor="end" font-size="9" fill="#9ca3af">4.5</text>
+<text x="46.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W1</text>
+<text x="116.3" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W2</text>
+<text x="186.7" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W3</text>
+<text x="257.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W4</text>
+<text x="327.3" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W5</text>
+<text x="397.7" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W6</text>
+<text x="468.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W7</text>
+<path d="M 46.0,76.4 L 116.3,66.1 L 186.7,83.2 L 257.0,69.5 L 327.3,72.9 L 397.7,79.8 L 468.0,90.1" fill="none" stroke="#2BBDB8" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="76.4" r="2.5" fill="#2BBDB8"/>
+<circle cx="116.3" cy="66.1" r="2.5" fill="#2BBDB8"/>
+<circle cx="186.7" cy="83.2" r="2.5" fill="#2BBDB8"/>
+<circle cx="257.0" cy="69.5" r="2.5" fill="#2BBDB8"/>
+<circle cx="327.3" cy="72.9" r="2.5" fill="#2BBDB8"/>
+<circle cx="397.7" cy="79.8" r="2.5" fill="#2BBDB8"/>
+<circle cx="468.0" cy="90.1" r="2.5" fill="#2BBDB8"/>
+</svg></div>
+<div style="background:#FFFFFF;border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);"><div style="font-size:11px;font-weight:700;color:#111111;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">Pipe Gen / Week</div><div style="margin-bottom:8px;"><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#2BBDB8;border-radius:2px;"></span>CA</span><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#f59e0b;border-radius:2px;"></span>Growth</span></div><svg viewBox="0 0 480 155" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:155px;display:block;">
+<line x1="46" y1="121.0" x2="468" y2="121.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="125.0" text-anchor="end" font-size="9" fill="#9ca3af">$300k</text>
+<line x1="46" y1="95.2" x2="468" y2="95.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="99.2" text-anchor="end" font-size="9" fill="#9ca3af">$500k</text>
+<line x1="46" y1="69.5" x2="468" y2="69.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="73.5" text-anchor="end" font-size="9" fill="#9ca3af">$700k</text>
+<line x1="46" y1="43.8" x2="468" y2="43.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="47.8" text-anchor="end" font-size="9" fill="#9ca3af">$900k</text>
+<line x1="46" y1="18.0" x2="468" y2="18.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="22.0" text-anchor="end" font-size="9" fill="#9ca3af">$1100k</text>
+<text x="46.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W1</text>
+<text x="116.3" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W2</text>
+<text x="186.7" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W3</text>
+<text x="257.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W4</text>
+<text x="327.3" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W5</text>
+<text x="397.7" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W6</text>
+<text x="468.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W7</text>
+<path d="M 46.0,54.0 L 116.3,42.5 L 186.7,63.1 L 257.0,47.6 L 327.3,52.8 L 397.7,59.2 L 468.0,61.8" fill="none" stroke="#2BBDB8" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="54.0" r="2.5" fill="#2BBDB8"/>
+<circle cx="116.3" cy="42.5" r="2.5" fill="#2BBDB8"/>
+<circle cx="186.7" cy="63.1" r="2.5" fill="#2BBDB8"/>
+<circle cx="257.0" cy="47.6" r="2.5" fill="#2BBDB8"/>
+<circle cx="327.3" cy="52.8" r="2.5" fill="#2BBDB8"/>
+<circle cx="397.7" cy="59.2" r="2.5" fill="#2BBDB8"/>
+<circle cx="468.0" cy="61.8" r="2.5" fill="#2BBDB8"/>
+<path d="M 46.0,92.7 L 116.3,85.0 L 186.7,96.5 L 257.0,88.8 L 327.3,94.0 L 397.7,97.8 L 468.0,100.4" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="92.7" r="2.5" fill="#f59e0b"/>
+<circle cx="116.3" cy="85.0" r="2.5" fill="#f59e0b"/>
+<circle cx="186.7" cy="96.5" r="2.5" fill="#f59e0b"/>
+<circle cx="257.0" cy="88.8" r="2.5" fill="#f59e0b"/>
+<circle cx="327.3" cy="94.0" r="2.5" fill="#f59e0b"/>
+<circle cx="397.7" cy="97.8" r="2.5" fill="#f59e0b"/>
+<circle cx="468.0" cy="100.4" r="2.5" fill="#f59e0b"/>
+</svg></div>
+<div style="background:#FFFFFF;border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);"><div style="font-size:11px;font-weight:700;color:#111111;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">Sales / Week</div><div style="margin-bottom:8px;"><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#2BBDB8;border-radius:2px;"></span>CA</span><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#f59e0b;border-radius:2px;"></span>Growth</span></div><svg viewBox="0 0 480 155" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:155px;display:block;">
+<line x1="46" y1="121.0" x2="468" y2="121.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="125.0" text-anchor="end" font-size="9" fill="#9ca3af">$150k</text>
+<line x1="46" y1="95.2" x2="468" y2="95.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="99.2" text-anchor="end" font-size="9" fill="#9ca3af">$275k</text>
+<line x1="46" y1="69.5" x2="468" y2="69.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="73.5" text-anchor="end" font-size="9" fill="#9ca3af">$400k</text>
+<line x1="46" y1="43.8" x2="468" y2="43.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="47.8" text-anchor="end" font-size="9" fill="#9ca3af">$525k</text>
+<line x1="46" y1="18.0" x2="468" y2="18.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="22.0" text-anchor="end" font-size="9" fill="#9ca3af">$650k</text>
+<text x="46.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W1</text>
+<text x="116.3" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W2</text>
+<text x="186.7" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W3</text>
+<text x="257.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W4</text>
+<text x="327.3" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W5</text>
+<text x="397.7" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W6</text>
+<text x="468.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">W7</text>
+<path d="M 46.0,59.2 L 116.3,44.8 L 186.7,73.6 L 257.0,51.0 L 327.3,63.3 L 397.7,67.4 L 468.0,71.6" fill="none" stroke="#2BBDB8" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="59.2" r="2.5" fill="#2BBDB8"/>
+<circle cx="116.3" cy="44.8" r="2.5" fill="#2BBDB8"/>
+<circle cx="186.7" cy="73.6" r="2.5" fill="#2BBDB8"/>
+<circle cx="257.0" cy="51.0" r="2.5" fill="#2BBDB8"/>
+<circle cx="327.3" cy="63.3" r="2.5" fill="#2BBDB8"/>
+<circle cx="397.7" cy="67.4" r="2.5" fill="#2BBDB8"/>
+<circle cx="468.0" cy="71.6" r="2.5" fill="#2BBDB8"/>
+<path d="M 46.0,94.2 L 116.3,86.0 L 186.7,100.4 L 257.0,90.1 L 327.3,96.3 L 397.7,98.3 L 468.0,100.4" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="94.2" r="2.5" fill="#f59e0b"/>
+<circle cx="116.3" cy="86.0" r="2.5" fill="#f59e0b"/>
+<circle cx="186.7" cy="100.4" r="2.5" fill="#f59e0b"/>
+<circle cx="257.0" cy="90.1" r="2.5" fill="#f59e0b"/>
+<circle cx="327.3" cy="96.3" r="2.5" fill="#f59e0b"/>
+<circle cx="397.7" cy="98.3" r="2.5" fill="#f59e0b"/>
+<circle cx="468.0" cy="100.4" r="2.5" fill="#f59e0b"/>
+</svg></div>
+</div>
+<div class="two-col">
+<div style="background:#FFFFFF;border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);"><div style="font-size:11px;font-weight:700;color:#111111;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">Trending Win Rate</div><div style="margin-bottom:8px;"><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#2BBDB8;border-radius:2px;"></span>CA MM</span><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#1e40af;border-radius:2px;"></span>CA SMB</span><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#f59e0b;border-radius:2px;"></span>Growth</span><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#8b5cf6;border-radius:2px;"></span>New Biz</span></div><svg viewBox="0 0 480 155" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:155px;display:block;">
+<line x1="46" y1="121.0" x2="468" y2="121.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="125.0" text-anchor="end" font-size="9" fill="#9ca3af">5%</text>
+<line x1="46" y1="95.2" x2="468" y2="95.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="99.2" text-anchor="end" font-size="9" fill="#9ca3af">17%</text>
+<line x1="46" y1="69.5" x2="468" y2="69.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="73.5" text-anchor="end" font-size="9" fill="#9ca3af">28%</text>
+<line x1="46" y1="43.8" x2="468" y2="43.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="47.8" text-anchor="end" font-size="9" fill="#9ca3af">40%</text>
+<line x1="46" y1="18.0" x2="468" y2="18.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="22.0" text-anchor="end" font-size="9" fill="#9ca3af">52%</text>
+<text x="46.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Oct '25</text>
+<text x="116.3" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Nov '25</text>
+<text x="186.7" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Dec '25</text>
+<text x="257.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Jan '26</text>
+<text x="327.3" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Feb '26</text>
+<text x="397.7" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Mar '26</text>
+<text x="468.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Apr '26</text>
+<path d="M 46.0,39.9 L 116.3,48.7 L 186.7,33.3 L 257.0,55.3 L 327.3,61.8 L 397.7,48.7 L 468.0,44.3" fill="none" stroke="#2BBDB8" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="39.9" r="2.5" fill="#2BBDB8"/>
+<circle cx="116.3" cy="48.7" r="2.5" fill="#2BBDB8"/>
+<circle cx="186.7" cy="33.3" r="2.5" fill="#2BBDB8"/>
+<circle cx="257.0" cy="55.3" r="2.5" fill="#2BBDB8"/>
+<circle cx="327.3" cy="61.8" r="2.5" fill="#2BBDB8"/>
+<circle cx="397.7" cy="48.7" r="2.5" fill="#2BBDB8"/>
+<circle cx="468.0" cy="44.3" r="2.5" fill="#2BBDB8"/>
+<path d="M 46.0,70.6 L 116.3,77.2 L 186.7,66.2 L 257.0,83.7 L 327.3,92.5 L 397.7,77.2 L 468.0,70.6" fill="none" stroke="#1e40af" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="70.6" r="2.5" fill="#1e40af"/>
+<circle cx="116.3" cy="77.2" r="2.5" fill="#1e40af"/>
+<circle cx="186.7" cy="66.2" r="2.5" fill="#1e40af"/>
+<circle cx="257.0" cy="83.7" r="2.5" fill="#1e40af"/>
+<circle cx="327.3" cy="92.5" r="2.5" fill="#1e40af"/>
+<circle cx="397.7" cy="77.2" r="2.5" fill="#1e40af"/>
+<circle cx="468.0" cy="70.6" r="2.5" fill="#1e40af"/>
+<path d="M 46.0,61.8 L 116.3,70.6 L 186.7,55.3 L 257.0,77.2 L 327.3,88.1 L 397.7,70.6 L 468.0,66.2" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="61.8" r="2.5" fill="#f59e0b"/>
+<circle cx="116.3" cy="70.6" r="2.5" fill="#f59e0b"/>
+<circle cx="186.7" cy="55.3" r="2.5" fill="#f59e0b"/>
+<circle cx="257.0" cy="77.2" r="2.5" fill="#f59e0b"/>
+<circle cx="327.3" cy="88.1" r="2.5" fill="#f59e0b"/>
+<circle cx="397.7" cy="70.6" r="2.5" fill="#f59e0b"/>
+<circle cx="468.0" cy="66.2" r="2.5" fill="#f59e0b"/>
+<path d="M 46.0,92.5 L 116.3,99.1 L 186.7,83.7 L 257.0,96.9 L 327.3,105.7 L 397.7,92.5 L 468.0,88.1" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="92.5" r="2.5" fill="#8b5cf6"/>
+<circle cx="116.3" cy="99.1" r="2.5" fill="#8b5cf6"/>
+<circle cx="186.7" cy="83.7" r="2.5" fill="#8b5cf6"/>
+<circle cx="257.0" cy="96.9" r="2.5" fill="#8b5cf6"/>
+<circle cx="327.3" cy="105.7" r="2.5" fill="#8b5cf6"/>
+<circle cx="397.7" cy="92.5" r="2.5" fill="#8b5cf6"/>
+<circle cx="468.0" cy="88.1" r="2.5" fill="#8b5cf6"/>
+</svg></div>
+<div style="background:#FFFFFF;border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);"><div style="font-size:11px;font-weight:700;color:#111111;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;">Trending ASP</div><div style="margin-bottom:8px;"><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#2BBDB8;border-radius:2px;"></span>CA MM</span><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#1e40af;border-radius:2px;"></span>CA SMB</span><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#f59e0b;border-radius:2px;"></span>Growth</span><span style="display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-size:11px;color:#374151;"><span style="display:inline-block;width:16px;height:3px;background:#8b5cf6;border-radius:2px;"></span>New Biz</span></div><svg viewBox="0 0 480 155" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:155px;display:block;">
+<line x1="46" y1="121.0" x2="468" y2="121.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="125.0" text-anchor="end" font-size="9" fill="#9ca3af">$0k</text>
+<line x1="46" y1="95.2" x2="468" y2="95.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="99.2" text-anchor="end" font-size="9" fill="#9ca3af">$4k</text>
+<line x1="46" y1="69.5" x2="468" y2="69.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="73.5" text-anchor="end" font-size="9" fill="#9ca3af">$8k</text>
+<line x1="46" y1="43.8" x2="468" y2="43.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="47.8" text-anchor="end" font-size="9" fill="#9ca3af">$12k</text>
+<line x1="46" y1="18.0" x2="468" y2="18.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="42" y="22.0" text-anchor="end" font-size="9" fill="#9ca3af">$16k</text>
+<text x="46.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Oct '25</text>
+<text x="116.3" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Nov '25</text>
+<text x="186.7" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Dec '25</text>
+<text x="257.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Jan '26</text>
+<text x="327.3" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Feb '26</text>
+<text x="397.7" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Mar '26</text>
+<text x="468.0" y="151" text-anchor="middle" font-size="9" fill="#9ca3af">Apr '26</text>
+<path d="M 46.0,33.6 L 116.3,36.7 L 186.7,27.4 L 257.0,46.1 L 327.3,39.8 L 397.7,30.5 L 468.0,38.6" fill="none" stroke="#2BBDB8" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="33.6" r="2.5" fill="#2BBDB8"/>
+<circle cx="116.3" cy="36.7" r="2.5" fill="#2BBDB8"/>
+<circle cx="186.7" cy="27.4" r="2.5" fill="#2BBDB8"/>
+<circle cx="257.0" cy="46.1" r="2.5" fill="#2BBDB8"/>
+<circle cx="327.3" cy="39.8" r="2.5" fill="#2BBDB8"/>
+<circle cx="397.7" cy="30.5" r="2.5" fill="#2BBDB8"/>
+<circle cx="468.0" cy="38.6" r="2.5" fill="#2BBDB8"/>
+<path d="M 46.0,61.7 L 116.3,66.1 L 186.7,55.5 L 257.0,67.9 L 327.3,64.8 L 397.7,61.7 L 468.0,64.8" fill="none" stroke="#1e40af" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="61.7" r="2.5" fill="#1e40af"/>
+<circle cx="116.3" cy="66.1" r="2.5" fill="#1e40af"/>
+<circle cx="186.7" cy="55.5" r="2.5" fill="#1e40af"/>
+<circle cx="257.0" cy="67.9" r="2.5" fill="#1e40af"/>
+<circle cx="327.3" cy="64.8" r="2.5" fill="#1e40af"/>
+<circle cx="397.7" cy="61.7" r="2.5" fill="#1e40af"/>
+<circle cx="468.0" cy="64.8" r="2.5" fill="#1e40af"/>
+<path d="M 46.0,107.3 L 116.3,108.5 L 186.7,105.4 L 257.0,109.8 L 327.3,108.5 L 397.7,107.3 L 468.0,107.9" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="107.3" r="2.5" fill="#f59e0b"/>
+<circle cx="116.3" cy="108.5" r="2.5" fill="#f59e0b"/>
+<circle cx="186.7" cy="105.4" r="2.5" fill="#f59e0b"/>
+<circle cx="257.0" cy="109.8" r="2.5" fill="#f59e0b"/>
+<circle cx="327.3" cy="108.5" r="2.5" fill="#f59e0b"/>
+<circle cx="397.7" cy="107.3" r="2.5" fill="#f59e0b"/>
+<circle cx="468.0" cy="107.9" r="2.5" fill="#f59e0b"/>
+<path d="M 46.0,71.1 L 116.3,74.2 L 186.7,64.8 L 257.0,77.3 L 327.3,71.1 L 397.7,67.9 L 468.0,72.3" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="46.0" cy="71.1" r="2.5" fill="#8b5cf6"/>
+<circle cx="116.3" cy="74.2" r="2.5" fill="#8b5cf6"/>
+<circle cx="186.7" cy="64.8" r="2.5" fill="#8b5cf6"/>
+<circle cx="257.0" cy="77.3" r="2.5" fill="#8b5cf6"/>
+<circle cx="327.3" cy="71.1" r="2.5" fill="#8b5cf6"/>
+<circle cx="397.7" cy="67.9" r="2.5" fill="#8b5cf6"/>
+<circle cx="468.0" cy="72.3" r="2.5" fill="#8b5cf6"/>
+</svg></div>
+</div>
+<div class="sh" style="margin-top:18px;">Top Cases</div>
+<div class="two-col">
+<div class="card"><div style="font-size:11px;font-weight:700;color:#111111;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">Strong / Commit</div>
+<div class="case-row"><div><div style="font-weight:600;">University of Notre Dame</div><div class="case-meta">Strong 85 · 4/30 · Jake Wayland</div></div><div class="case-amt">$126k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">Western Alliance Bank – NCA</div><div class="case-meta">Strong 85 · Candice Lee</div></div><div class="case-amt">$114.5k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">Dickey's Barbecue Rest.</div><div class="case-meta">Commit 88 · 4/30 · Zak Santoemma</div></div><div class="case-amt">$109k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">Acuva Americas</div><div class="case-meta">Commit · 4/30 · Ciara Healy</div></div><div class="case-amt">$67.5k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">MST – First Premier Bank</div><div class="case-meta">Strong 54 · 5/29 · Luke Bakke</div></div><div class="case-amt">$69k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">ARC Equity Co.</div><div class="case-meta">Strong 60 · 6/30 · Clare Howley</div></div><div class="case-amt">$63.5k</div></div>
+</div>
+<div class="card"><div style="font-size:11px;font-weight:700;color:#111111;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">Top Feeling Lucky</div>
+<div class="case-row"><div><div style="font-weight:600;">Waba Grill (Walmart)</div><div class="case-meta">FL · Elizabeth Schantz</div></div><div class="case-amt">$384.5k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">Western Foods</div><div class="case-meta">FL · Andie Weathers</div></div><div class="case-amt">$175.5k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">Concept Therapeutics</div><div class="case-meta">FL · Ryan Oberst</div></div><div class="case-amt">$100k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">International Hotels</div><div class="case-meta">FL · Maya Porterfield</div></div><div class="case-amt">$100.1k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">Port de Montréal</div><div class="case-meta">FL · Jacqueline Pando</div></div><div class="case-amt">$99.9k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">Illinois Dept of Public Health</div><div class="case-meta">FL · Clare Howley</div></div><div class="case-amt">$75.7k</div></div>
+<div class="case-row"><div><div style="font-weight:600;">Buffalo Group – Demand Justice</div><div class="case-meta">FL · Ciara Healy</div></div><div class="case-amt">$60.9k</div></div>
+</div>
+</div>
+</div>
+<div id="ptq" class="tc">
+<div class="sh">CA – Quarterly Path to Quota</div>
+<div class="ptq-wrap">
+<div class="ptq-legend"><span style="display:flex;align-items:center;gap:5px;font-size:12px;"><span class="ptq-dot" style="background:#1e40af"></span>Sales</span><span style="display:flex;align-items:center;gap:5px;font-size:12px;"><span class="ptq-dot" style="background:#2BBDB8"></span>Wtd Strong/Commit</span><span style="display:flex;align-items:center;gap:5px;font-size:12px;"><span class="ptq-dot" style="background:#bfdbfe"></span>Wtd Feeling Lucky</span><span style="display:flex;align-items:center;gap:5px;font-size:12px;"><span class="ptq-dot" style="background:#ef4444"></span>Gap to Target</span></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">ECS</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:25.78%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$347k</span></div><div style="width:74.22%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$1.3M</span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#065f46;font-weight:700;font-size:12px;">COVERED</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">CA Miami</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:20.77%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$102k</span></div><div style="width:19.62%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$97k</span></div><div style="width:16.59%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:43.03%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$212k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">CA Chicago</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:18.40%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$152k</span></div><div style="width:19.35%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$160k</span></div><div style="width:21.57%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:40.68%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$336k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">GB - South</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:17.57%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$119k</span></div><div style="width:26.41%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$180k</span></div><div style="width:10.30%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:45.72%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$311k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">Commercial - West</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:16.19%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$110k</span></div><div style="width:5.96%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"></div><div style="width:21.88%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:55.97%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$381k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">CA Charlotte</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:12.13%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$76k</span></div><div style="width:35.11%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$219k</span></div><div style="width:13.70%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:39.07%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$243k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">CA Maple</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:10.32%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$49k</span></div><div style="width:20.87%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$100k</span></div><div style="width:15.41%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:53.40%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$256k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">CA Broadway</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:6.93%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"></div><div style="width:19.57%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$147k</span></div><div style="width:17.24%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:56.25%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$422k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">GB - North</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:6.64%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"></div><div style="width:13.99%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$93k</span></div><div style="width:30.33%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:49.04%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$327k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">CA Toronto</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:5.63%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"></div><div style="width:39.66%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$211k</span></div><div style="width:23.08%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:31.64%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$169k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">Commercial - East</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:5.15%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"></div><div style="width:4.89%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"></div><div style="width:12.49%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:77.47%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$527k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">CA Vice</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:4.36%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"></div><div style="width:39.60%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$227k</span></div><div style="width:17.94%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:38.10%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$219k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">CA Atlanta</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:2.67%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"></div><div style="width:25.04%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$131k</span></div><div style="width:26.86%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:45.43%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$239k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;font-weight:700;white-space:nowrap;">Group</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:13.05%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$1.2M</span></div><div style="width:33.56%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$3.0M</span></div><div style="width:26.54%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:26.85%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$2.7M</span></div></div>
+<div style="display:flex;margin-left:140px;padding-top:5px;border-top:1px solid #e5e7eb;"><div style="flex:1;display:flex;justify-content:space-between;font-size:10px;color:#9ca3af;padding:0 0;"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><div style="min-width:88px;"></div></div>
+</div>
+<div class="sh">Growth – Quarterly Path to Quota</div>
+<div class="ptq-wrap">
+<div class="ptq-legend"><span style="display:flex;align-items:center;gap:5px;font-size:12px;"><span class="ptq-dot" style="background:#1e40af"></span>Sales</span><span style="display:flex;align-items:center;gap:5px;font-size:12px;"><span class="ptq-dot" style="background:#2BBDB8"></span>Wtd Strong/Commit</span><span style="display:flex;align-items:center;gap:5px;font-size:12px;"><span class="ptq-dot" style="background:#bfdbfe"></span>Wtd Feeling Lucky</span><span style="display:flex;align-items:center;gap:5px;font-size:12px;"><span class="ptq-dot" style="background:#ef4444"></span>Gap to Target</span></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">Growth SMB East</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:31.51%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$271k</span></div><div style="width:16.37%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$141k</span></div><div style="width:20.83%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:31.29%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$269k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">Growth Miami</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:28.55%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$134k</span></div><div style="width:19.71%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$93k</span></div><div style="width:40.32%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:11.42%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$54k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">Growth SMB West</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:22.33%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$236k</span></div><div style="width:19.29%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$204k</span></div><div style="width:15.58%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:42.80%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$453k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">Growth ATX & Chi</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:20.68%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$189k</span></div><div style="width:41.35%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$377k</span></div><div style="width:30.62%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:7.36%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$67k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">Growth Toronto</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:17.63%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$63k</span></div><div style="width:7.63%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$27k</span></div><div style="width:52.68%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:22.05%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$79k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;white-space:nowrap;">Growth NYC & DC</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:11.71%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$107k</span></div><div style="width:7.59%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$69k</span></div><div style="width:35.74%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:44.95%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$410k</span></div></div>
+<div style="display:flex;align-items:center;padding:2px 0;"><div style="min-width:140px;max-width:140px;text-align:right;padding-right:10px;font-size:12px;font-weight:700;white-space:nowrap;">Group</div><div style="flex:1;min-width:0;"><div style="display:flex;height:22px;border-radius:3px;overflow:hidden;"><div style="width:21.86%;background:#1e40af;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$999k</span></div><div style="width:19.94%;background:#2BBDB8;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;">$911k</span></div><div style="width:29.04%;background:#bfdbfe;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div><div style="width:29.16%;background:#ef4444;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;"><span style="font-size:10px;color:white;font-weight:600;white-space:nowrap;padding:0 4px;"></span></div></div></div><div style="min-width:80px;text-align:center;padding-left:8px;"><span style="color:#ef4444;font-weight:700;font-size:12px;">$1.3M</span></div></div>
+<div style="display:flex;margin-left:140px;padding-top:5px;border-top:1px solid #e5e7eb;"><div style="flex:1;display:flex;justify-content:space-between;font-size:10px;color:#9ca3af;padding:0 0;"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><div style="min-width:88px;"></div></div>
+</div>
+<div class="src">Source: AMER Weekly Analysis Google Sheet · Path to Quota tab. Auto-generated from live sheet data each session.</div>
+</div>
+<div id="ov" class="tc">
+<div style="background:#D6F2F1;border-radius:6px;padding:7px 12px;margin-bottom:14px;font-size:12px;color:#065f46;">Win Rate: 🟢 ≥28%&nbsp; 🟡 20–27%&nbsp; 🔴 &lt;20%&nbsp;&nbsp;|&nbsp;&nbsp;ASP SMB: 🟢 &gt;$16k&nbsp; 🔴 &lt;$13k&nbsp;&nbsp;|&nbsp;&nbsp;ASP MM: 🟢 &gt;$35k&nbsp; 🔴 &lt;$25k&nbsp;&nbsp;|&nbsp;&nbsp;ASP Growth & ACV/Rep: color scale within group</div>
+<div class="sh">SMB CA — Activity Metrics</div>
+<table>
+<thead><tr><th>Office</th><th>Logins/Rep</th><th>SQLs/Rep</th><th>Pipe Gen/Rep</th><th>Win Rate</th><th>ASP</th><th>ACV/Rep</th></tr></thead><tbody>
+<tr><td><strong>CA Chicago</strong></td><td class="g">13.3</td><td class="g">5.4</td><td class="y">$98,431</td><td class="g">30.2%</td><td class="r">$7,990</td><td class="g">$16,868</td></tr>
+<tr><td><strong>CA Charlotte</strong></td><td class="g">10.4</td><td class="y">4.7</td><td class="r">$59,723</td><td class="y">20.5%</td><td class="r">$9,444</td><td class="g">$10,793</td></tr>
+<tr><td><strong>CA Broadway</strong></td><td class="y">9.8</td><td class="y">4.0</td><td class="r">$63,434</td><td class="r">18.9%</td><td class="r">$7,429</td><td class="y">$6,500</td></tr>
+<tr><td><strong>CA Vice</strong></td><td class="y">8.2</td><td class="g">5.0</td><td class="g">$98,790</td><td class="r">16.2%</td><td class="r">$4,167</td><td class="y">$5,000</td></tr>
+<tr><td><strong>CA Toronto</strong></td><td class="y">9.0</td><td class="r">3.5</td><td class="g">$101,330</td><td class="y">26.7%</td><td class="r">$7,500</td><td class="r">$3,750</td></tr>
+<tr><td><strong>CA Miami</strong></td><td class="r">7.7</td><td class="y">3.8</td><td class="y">$65,083</td><td class="g">36.4%</td><td class="r">$12,771</td><td class="g">$17,028</td></tr>
+<tr><td><strong>CA Maple</strong></td><td class="r">6.6</td><td class="r">3.4</td><td class="r">$60,266</td><td class="g">35.0%</td><td class="r">$7,059</td><td class="y">$6,177</td></tr>
+<tr><td><strong>CA Atlanta</strong></td><td class="r">6.6</td><td class="r">3.7</td><td class="y">$71,886</td><td class="r">12.5%</td><td class="r">$7,000</td><td class="r">$2,000</td></tr>
+</tbody></table>
+<div class="sh">MM CA — Activity Metrics</div>
+<table>
+<thead><tr><th>Office</th><th>Logins/Rep</th><th>SQLs/Rep</th><th>Pipe Gen/Rep</th><th>Win Rate</th><th>ASP</th><th>ACV/Rep</th></tr></thead><tbody>
+<tr><td><strong>ECS</strong></td><td class="g">7.0</td><td class="g">4.4</td><td class="g">$209,500</td><td class="g">57.8%</td><td class="r">$13,336</td><td class="g">$31,521</td></tr>
+<tr><td><strong>Comm - East</strong></td><td class="y">6.4</td><td class="r">1.8</td><td class="y">$58,397</td><td class="y">27.3%</td><td class="r">$11,667</td><td class="r">$7,000</td></tr>
+<tr><td><strong>Comm - West</strong></td><td class="y">5.6</td><td class="y">2.0</td><td class="r">$39,190</td><td class="g">48.0%</td><td class="r">$9,175</td><td class="y">$22,019</td></tr>
+<tr><td><strong>GB - North</strong></td><td class="r">5.5</td><td class="y">2.5</td><td class="y">$93,087</td><td class="y">23.5%</td><td class="r">$11,070</td><td class="y">$11,070</td></tr>
+<tr><td><strong>GB - South</strong></td><td class="r">4.4</td><td class="r">1.6</td><td class="r">$44,800</td><td class="g">28.6%</td><td class="r">$19,916</td><td class="g">$23,899</td></tr>
+</tbody></table>
+<div class="sh">Growth — Activity Metrics</div>
+<table>
+<thead><tr><th>Office</th><th>Logins/Rep</th><th>SQLs/Rep</th><th>Pipe Gen/Rep</th><th>Win Rate (>$10k)</th><th>ASP</th><th>ACV/Rep</th></tr></thead><tbody>
+<tr><td><strong>Growth Miami</strong></td><td class="g">9.8</td><td class="r">8.5</td><td class="g">$104,522</td><td class="g">47.1%</td><td class="g">$2,400</td><td class="g">$33,603</td></tr>
+<tr><td><strong>Growth SMB West</strong></td><td class="g">9.0</td><td class="g">13.9</td><td class="y">$87,138</td><td class="r">17.2%</td><td class="r">$798</td><td class="y">$29,517</td></tr>
+<tr><td><strong>Growth ATX & Chicago</strong></td><td class="y">8.6</td><td class="r">7.6</td><td class="r">$61,560</td><td class="g">35.0%</td><td class="g">$1,669</td><td class="y">$23,572</td></tr>
+<tr><td><strong>Growth SMB East</strong></td><td class="y">8.0</td><td class="g">16.1</td><td class="y">$90,546</td><td class="y">27.8%</td><td class="r">$754</td><td class="g">$38,756</td></tr>
+<tr><td><strong>Growth Toronto</strong></td><td class="y">8.0</td><td class="y">10.3</td><td class="r">$86,800</td><td class="r">5.6%</td><td class="y">$1,576</td><td class="r">$15,758</td></tr>
+<tr><td><strong>Growth NYC & DC</strong></td><td class="r">6.1</td><td class="y">10.7</td><td class="g">$115,380</td><td class="r">6.9%</td><td class="y">$1,214</td><td class="r">$15,262</td></tr>
+</tbody></table>
+<div class="src">Source: AMER Weekly Analysis Google Sheet</div>
+</div>
+<div id="rd" class="tc">
+<div class="fr"><label>Search:</label><input type="text" placeholder="Rep name…" oninput="filtD('s',this.value)"><label>Segment:</label><select onchange="filtD('g',this.value)"><option value="">All</option><option>ECS</option><option>MM CA</option><option>SMB CA</option><option>MM Growth</option><option>SMB Growth</option></select></div>
+<table id="rdt"><thead><tr><th>Segment</th><th>Office</th><th>Rep</th><th>Quota</th><th>Sales</th><th>Att%</th><th>Wtd Forecast</th><th>Gap</th></tr></thead><tbody>
+<tr class="grp-hdr"><td colspan="8">ECS</td></tr>
+<tr data-seg="ECS" data-n="zak santoemma"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Zak Santoemma</td><td>$107k</td><td>$100k</td><td class="g">93%</td><td>$184k</td><td class="g">Covered</td></tr>
+<tr data-seg="ECS" data-n="ciara healy"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Ciara Healy</td><td>$112k</td><td>$70k</td><td class="g">62%</td><td>$179k</td><td class="g">Covered</td></tr>
+<tr data-seg="ECS" data-n="candice lee"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Candice Lee</td><td>$170k</td><td>$75k</td><td class="g">44%</td><td>$278k</td><td class="g">Covered</td></tr>
+<tr data-seg="ECS" data-n="clare howley"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Clare Howley</td><td>$148k</td><td>$51k</td><td class="g">35%</td><td>$301k</td><td class="g">Covered</td></tr>
+<tr data-seg="ECS" data-n="ryan oberst"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Ryan Oberst</td><td>$128k</td><td>$27k</td><td class="y">21%</td><td>$155k</td><td class="g">Covered</td></tr>
+<tr data-seg="ECS" data-n="jacqueline pando"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Jacqueline Pando</td><td>$142k</td><td>$14k</td><td class="r">10%</td><td>$219k</td><td class="g">Covered</td></tr>
+<tr data-seg="ECS" data-n="andie weathers"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Andie Weathers</td><td>$170k</td><td>$8k</td><td class="r">5%</td><td>$270k</td><td class="g">Covered</td></tr>
+<tr data-seg="ECS" data-n="lawrence vogel"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Lawrence Vogel</td><td>$145k</td><td>$2k</td><td class="r">1%</td><td>$119k</td><td class="y">$24k</td></tr>
+<tr data-seg="ECS" data-n="ryan seid"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Ryan Seid</td><td>$115k</td><td>$0</td><td class="r">0%</td><td>$177k</td><td class="g">Covered</td></tr>
+<tr data-seg="ECS" data-n="maya porterfield"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Maya Porterfield</td><td>$112k</td><td>$0</td><td class="r">0%</td><td>$103k</td><td class="y">$10k</td></tr>
+<tr data-seg="ECS" data-n="luke bakke"><td>ECS</td><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Luke Bakke</td><td>$105k</td><td>$0</td><td class="r">0%</td><td>$276k</td><td class="g">Covered</td></tr>
+<tr class="grp-hdr"><td colspan="8">MM CA</td></tr>
+<tr data-seg="MM CA" data-n="bianca falconi"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Bianca Falconi</td><td>$115k</td><td>$62k</td><td class="g">54%</td><td>$162k</td><td class="g">Covered</td></tr>
+<tr data-seg="MM CA" data-n="james o'brien"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA Comm - West</td><td>James O'Brien</td><td>$119k</td><td>$58k</td><td class="g">49%</td><td>$41k</td><td class="y">$20k</td></tr>
+<tr data-seg="MM CA" data-n="ella george"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Ella George</td><td>$150k</td><td>$57k</td><td class="g">38%</td><td>$39k</td><td class="r">$54k</td></tr>
+<tr data-seg="MM CA" data-n="sophie seneker"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA Comm - West</td><td>Sophie Seneker</td><td>$130k</td><td>$42k</td><td class="g">32%</td><td>$4k</td><td class="r">$84k</td></tr>
+<tr data-seg="MM CA" data-n="marc shanks"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA GB - North</td><td>Marc Shanks</td><td>$137k</td><td>$26k</td><td class="y">19%</td><td>$51k</td><td class="r">$60k</td></tr>
+<tr data-seg="MM CA" data-n="jessica schnabel"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA GB - North</td><td>Jessica Schnabel</td><td>$100k</td><td>$18k</td><td class="y">18%</td><td>$187k</td><td class="g">Covered</td></tr>
+<tr data-seg="MM CA" data-n="kendrick gorodisher"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA Comm - East</td><td>Kendrick Gorodisher</td><td>$150k</td><td>$20k</td><td class="r">13%</td><td>$29k</td><td class="r">$101k</td></tr>
+<tr data-seg="MM CA" data-n="shannon foley"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA Comm - East</td><td>Shannon Foley</td><td>$130k</td><td>$15k</td><td class="r">12%</td><td>$16k</td><td class="r">$99k</td></tr>
+<tr data-seg="MM CA" data-n="katie pringle"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA Comm - West</td><td>Katie Pringle</td><td>$130k</td><td>$5k</td><td class="r">4%</td><td>$27k</td><td class="r">$98k</td></tr>
+<tr data-seg="MM CA" data-n="baela savioz"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA Comm - West</td><td>Baela Savioz</td><td>$115k</td><td>$5k</td><td class="r">4%</td><td>$55k</td><td class="r">$55k</td></tr>
+<tr data-seg="MM CA" data-n="dominic farina"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA Comm - East</td><td>Dominic Farina</td><td>$115k</td><td>$0</td><td class="r">0%</td><td>$22k</td><td class="r">$93k</td></tr>
+<tr data-seg="MM CA" data-n="connor whalen"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA Comm - East</td><td>Connor Whalen</td><td>$140k</td><td>$0</td><td class="r">0%</td><td>$15k</td><td class="r">$125k</td></tr>
+<tr data-seg="MM CA" data-n="andrew athens"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA Comm - East</td><td>Andrew Athens</td><td>$130k</td><td>$0</td><td class="r">0%</td><td>$36k</td><td class="r">$94k</td></tr>
+<tr data-seg="MM CA" data-n="ayesha wallia"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA Comm - West</td><td>Ayesha Wallia</td><td>$150k</td><td>$0</td><td class="r">0%</td><td>$61k</td><td class="r">$89k</td></tr>
+<tr data-seg="MM CA" data-n="natasa kubura"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA GB - North</td><td>Natasa Kubura</td><td>$150k</td><td>$0</td><td class="r">0%</td><td>$32k</td><td class="r">$118k</td></tr>
+<tr data-seg="MM CA" data-n="keifer macinnes"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA GB - North</td><td>Keifer MacInnes</td><td>$133k</td><td>$0</td><td class="r">0%</td><td>$26k</td><td class="r">$107k</td></tr>
+<tr data-seg="MM CA" data-n="emilie robinson lalonde"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Emilie Robinson Lalonde</td><td>$150k</td><td>$0</td><td class="r">0%</td><td>$23k</td><td class="r">$127k</td></tr>
+<tr data-seg="MM CA" data-n="tyler winther"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Tyler Winther</td><td>$150k</td><td>$0</td><td class="r">0%</td><td>$8k</td><td class="r">$142k</td></tr>
+<tr data-seg="MM CA" data-n="tiger ashtiani"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Tiger Ashtiani</td><td>$140k</td><td>$0</td><td class="r">0%</td><td>$18k</td><td class="r">$122k</td></tr>
+<tr data-seg="MM CA" data-n="claire driscol"><td>MM CA</td><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Claire Driscol</td><td>$54k</td><td>$0</td><td class="r">0%</td><td>$3k</td><td class="r">$51k</td></tr>
+<tr class="grp-hdr"><td colspan="8">MM Growth</td></tr>
+<tr data-seg="MM Growth" data-n="andres castellanos"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth Miami</td><td>Andres Castellanos</td><td>$116k</td><td>$49k</td><td class="g">43%</td><td>$125k</td><td class="g">Covered</td></tr>
+<tr data-seg="MM Growth" data-n="alegria rosales"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth Miami</td><td>Alegria Rosales</td><td>$128k</td><td>$51k</td><td class="g">40%</td><td>$61k</td><td class="y">$15k</td></tr>
+<tr data-seg="MM Growth" data-n="nawal masoud"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>Nawal Masoud</td><td>$102k</td><td>$32k</td><td class="g">32%</td><td>$63k</td><td class="y">$6k</td></tr>
+<tr data-seg="MM Growth" data-n="libby cocagne"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Libby Cocagne</td><td>$142k</td><td>$38k</td><td class="g">27%</td><td>$104k</td><td class="y">$67</td></tr>
+<tr data-seg="MM Growth" data-n="christie horgan"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Christie Horgan</td><td>$166k</td><td>$40k</td><td class="y">24%</td><td>$146k</td><td class="g">Covered</td></tr>
+<tr data-seg="MM Growth" data-n="jay moore"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Jay Moore</td><td>$116k</td><td>$21k</td><td class="y">18%</td><td>$13k</td><td class="r">$82k</td></tr>
+<tr data-seg="MM Growth" data-n="vinícius barbin"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth Miami</td><td>Vinícius Barbin</td><td>$110k</td><td>$20k</td><td class="y">18%</td><td>$55k</td><td class="y">$35k</td></tr>
+<tr data-seg="MM Growth" data-n="brooklynn milone"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Brooklynn Milone</td><td>$142k</td><td>$25k</td><td class="y">17%</td><td>$88k</td><td class="y">$29k</td></tr>
+<tr data-seg="MM Growth" data-n="justin koroneos"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Justin Koroneos</td><td>$142k</td><td>$22k</td><td class="y">16%</td><td>$51k</td><td class="r">$68k</td></tr>
+<tr data-seg="MM Growth" data-n="joseph greenwald"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Joseph Greenwald</td><td>$142k</td><td>$23k</td><td class="y">16%</td><td>$70k</td><td class="y">$49k</td></tr>
+<tr data-seg="MM Growth" data-n="katrina pangilinan"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Katrina Pangilinan</td><td>$166k</td><td>$23k</td><td class="r">14%</td><td>$70k</td><td class="r">$74k</td></tr>
+<tr data-seg="MM Growth" data-n="meredith dicker"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Meredith Dicker</td><td>$153k</td><td>$20k</td><td class="r">13%</td><td>$130k</td><td class="y">$3k</td></tr>
+<tr data-seg="MM Growth" data-n="layal el masri"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>Layal El Masri</td><td>$83k</td><td>$8k</td><td class="r">10%</td><td>$41k</td><td class="y">$34k</td></tr>
+<tr data-seg="MM Growth" data-n="peter fisher"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Peter Fisher</td><td>$153k</td><td>$16k</td><td class="r">10%</td><td>$96k</td><td class="y">$41k</td></tr>
+<tr data-seg="MM Growth" data-n="hannah call"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth Miami</td><td>Hannah Call</td><td>$142k</td><td>$14k</td><td class="r">10%</td><td>$39k</td><td class="r">$89k</td></tr>
+<tr data-seg="MM Growth" data-n="linnhe kapner"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Linnhe Kapner</td><td>$116k</td><td>$9k</td><td class="r">7%</td><td>$35k</td><td class="r">$73k</td></tr>
+<tr data-seg="MM Growth" data-n="katelyn essey"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Katelyn Essey</td><td>$142k</td><td>$8k</td><td class="r">6%</td><td>$64k</td><td class="r">$69k</td></tr>
+<tr data-seg="MM Growth" data-n="muhammed hussain"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Muhammed Hussain</td><td>$153k</td><td>$6k</td><td class="r">4%</td><td>$50k</td><td class="r">$96k</td></tr>
+<tr data-seg="MM Growth" data-n="hayley shortly"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>Hayley Shortly</td><td>$102k</td><td>$4k</td><td class="r">4%</td><td>$41k</td><td class="r">$56k</td></tr>
+<tr data-seg="MM Growth" data-n="patrick jensen"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Patrick Jensen</td><td>$116k</td><td>$4k</td><td class="r">3%</td><td>$6k</td><td class="r">$106k</td></tr>
+<tr data-seg="MM Growth" data-n="erica mcdermott"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Erica McDermott</td><td>$153k</td><td>$3k</td><td class="r">2%</td><td>$51k</td><td class="r">$99k</td></tr>
+<tr data-seg="MM Growth" data-n="cole tishler"><td>MM Growth</td><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>Cole Tishler</td><td>$83k</td><td>$2k</td><td class="r">2%</td><td>$47k</td><td class="y">$35k</td></tr>
+<tr class="grp-hdr"><td colspan="8">SMB CA</td></tr>
+<tr data-seg="SMB CA" data-n="will wieder"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Will Wieder</td><td>$83k</td><td>$94k</td><td class="g">113%</td><td>$37k</td><td class="g">QUOTA!</td></tr>
+<tr data-seg="SMB CA" data-n="megan mannix"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Megan Mannix</td><td>$94k</td><td>$66k</td><td class="g">70%</td><td>$40k</td><td class="g">Covered</td></tr>
+<tr data-seg="SMB CA" data-n="nicolas poveda torres"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Nicolas Poveda Torres</td><td>$75k</td><td>$38k</td><td class="g">51%</td><td>$51k</td><td class="g">Covered</td></tr>
+<tr data-seg="SMB CA" data-n="benjamin wise"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Benjamin Wise</td><td>$143k</td><td>$45k</td><td class="g">32%</td><td>$26k</td><td class="r">$72k</td></tr>
+<tr data-seg="SMB CA" data-n="dawson bly"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Dawson Bly</td><td>$75k</td><td>$21k</td><td class="g">28%</td><td>$64k</td><td class="g">Covered</td></tr>
+<tr data-seg="SMB CA" data-n="ian lewis"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Ian Lewis</td><td>$143k</td><td>$36k</td><td class="g">25%</td><td>$21k</td><td class="r">$86k</td></tr>
+<tr data-seg="SMB CA" data-n="kelley levis"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Kelley Levis</td><td>$83k</td><td>$19k</td><td class="y">23%</td><td>$22k</td><td class="y">$43k</td></tr>
+<tr data-seg="SMB CA" data-n="adrian tinoco"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Adrian Tinoco</td><td>$94k</td><td>$20k</td><td class="y">21%</td><td>$25k</td><td class="y">$49k</td></tr>
+<tr data-seg="SMB CA" data-n="bella peck"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Bella Peck</td><td>$73k</td><td>$14k</td><td class="y">19%</td><td>$43k</td><td class="y">$15k</td></tr>
+<tr data-seg="SMB CA" data-n="liam rothberg"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Liam Rothberg</td><td>$79k</td><td>$15k</td><td class="y">19%</td><td>$66k</td><td class="g">Covered</td></tr>
+<tr data-seg="SMB CA" data-n="christian montgomery"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Christian Montgomery</td><td>$94k</td><td>$18k</td><td class="y">19%</td><td>$34k</td><td class="y">$42k</td></tr>
+<tr data-seg="SMB CA" data-n="stefan grbic"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Stefan Grbic</td><td>$94k</td><td>$18k</td><td class="y">19%</td><td>$27k</td><td class="y">$49k</td></tr>
+<tr data-seg="SMB CA" data-n="elizabeth stendler"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Elizabeth Stendler</td><td>$79k</td><td>$15k</td><td class="y">19%</td><td>$68k</td><td class="g">Covered</td></tr>
+<tr data-seg="SMB CA" data-n="elle hansen"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Elle Hansen</td><td>$94k</td><td>$13k</td><td class="r">14%</td><td>$17k</td><td class="r">$64k</td></tr>
+<tr data-seg="SMB CA" data-n="liam quinn"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Liam Quinn</td><td>$62k</td><td>$9k</td><td class="r">14%</td><td>$7k</td><td class="y">$46k</td></tr>
+<tr data-seg="SMB CA" data-n="alison host"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Alison Host</td><td>$94k</td><td>$12k</td><td class="r">13%</td><td>$62k</td><td class="y">$20k</td></tr>
+<tr data-seg="SMB CA" data-n="yusuf ford"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Yusuf Ford</td><td>$94k</td><td>$10k</td><td class="r">11%</td><td>$26k</td><td class="r">$57k</td></tr>
+<tr data-seg="SMB CA" data-n="john kim"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>John Kim</td><td>$62k</td><td>$7k</td><td class="r">10%</td><td>$19k</td><td class="y">$37k</td></tr>
+<tr data-seg="SMB CA" data-n="emily froman"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Emily Froman</td><td>$109k</td><td>$10k</td><td class="r">9%</td><td>$176k</td><td class="g">Covered</td></tr>
+<tr data-seg="SMB CA" data-n="yarin gurevich"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Yarin Gurevich</td><td>$75k</td><td>$5k</td><td class="r">7%</td><td>$44k</td><td class="y">$25k</td></tr>
+<tr data-seg="SMB CA" data-n="roberto silva"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Roberto Silva</td><td>$109k</td><td>$5k</td><td class="r">5%</td><td>$50k</td><td class="r">$53k</td></tr>
+<tr data-seg="SMB CA" data-n="danny king"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Danny King</td><td>$83k</td><td>$0</td><td class="r">0%</td><td>$34k</td><td class="y">$49k</td></tr>
+<tr data-seg="SMB CA" data-n="maddie bentley"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Maddie Bentley</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$33k</td><td class="y">$46k</td></tr>
+<tr data-seg="SMB CA" data-n="robin bias"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Robin Bias</td><td>$94k</td><td>$0</td><td class="r">0%</td><td>$57k</td><td class="y">$37k</td></tr>
+<tr data-seg="SMB CA" data-n="simren bhatia"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Simren Bhatia</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$14k</td><td class="r">$64k</td></tr>
+<tr data-seg="SMB CA" data-n="lily martin"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Lily Martin</td><td>$72k</td><td>$0</td><td class="r">0%</td><td>$39k</td><td class="y">$33k</td></tr>
+<tr data-seg="SMB CA" data-n="jack harrison"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Jack Harrison</td><td>$72k</td><td>$0</td><td class="r">0%</td><td>$48k</td><td class="y">$24k</td></tr>
+<tr data-seg="SMB CA" data-n="marcus thornburn"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Marcus Thornburn</td><td>$94k</td><td>$0</td><td class="r">0%</td><td>$57k</td><td class="y">$37k</td></tr>
+<tr data-seg="SMB CA" data-n="lily konik"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Lily Konik</td><td>$94k</td><td>$0</td><td class="r">0%</td><td>$10k</td><td class="r">$84k</td></tr>
+<tr data-seg="SMB CA" data-n="lauryn stetson"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Lauryn Stetson</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$10k</td><td class="r">$69k</td></tr>
+<tr data-seg="SMB CA" data-n="vanessa perez"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Vanessa Perez</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$22k</td><td class="r">$57k</td></tr>
+<tr data-seg="SMB CA" data-n="ellie birgbauer"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Ellie Birgbauer</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$12k</td><td class="r">$67k</td></tr>
+<tr data-seg="SMB CA" data-n="brendan murphy"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Brendan Murphy</td><td>$94k</td><td>$0</td><td class="r">0%</td><td>$50k</td><td class="y">$44k</td></tr>
+<tr data-seg="SMB CA" data-n="anabella hering"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Anabella Hering</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$24k</td><td class="r">$54k</td></tr>
+<tr data-seg="SMB CA" data-n="harrison clark"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Harrison Clark</td><td>$59k</td><td>$0</td><td class="r">0%</td><td>$4k</td><td class="r">$55k</td></tr>
+<tr data-seg="SMB CA" data-n="riley mitchell"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Riley Mitchell</td><td>$33k</td><td>$0</td><td class="r">0%</td><td>$0</td><td class="y">$33k</td></tr>
+<tr data-seg="SMB CA" data-n="connor saavedra"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Connor Saavedra</td><td>$94k</td><td>$0</td><td class="r">0%</td><td>$66k</td><td class="y">$28k</td></tr>
+<tr data-seg="SMB CA" data-n="annie wolf"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Annie Wolf</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$35k</td><td class="y">$44k</td></tr>
+<tr data-seg="SMB CA" data-n="baran erim"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Baran Erim</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$5k</td><td class="r">$73k</td></tr>
+<tr data-seg="SMB CA" data-n="anikka koll"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Anikka Koll</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$18k</td><td class="r">$61k</td></tr>
+<tr data-seg="SMB CA" data-n="owen o'malley"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Owen O'Malley</td><td>$33k</td><td>$0</td><td class="r">0%</td><td>$1k</td><td class="y">$31k</td></tr>
+<tr data-seg="SMB CA" data-n="liza alexanderova"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Liza Alexanderova</td><td>$75k</td><td>$0</td><td class="r">0%</td><td>$24k</td><td class="r">$51k</td></tr>
+<tr data-seg="SMB CA" data-n="abdullah imran"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Abdullah Imran</td><td>$62k</td><td>$0</td><td class="r">0%</td><td>$25k</td><td class="y">$37k</td></tr>
+<tr data-seg="SMB CA" data-n="mohammad malik"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Mohammad Malik</td><td>$57k</td><td>$0</td><td class="r">0%</td><td>$0</td><td class="r">$57k</td></tr>
+<tr data-seg="SMB CA" data-n="daniel ojeda"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Daniel Ojeda</td><td>$59k</td><td>$0</td><td class="r">0%</td><td>$10k</td><td class="y">$49k</td></tr>
+<tr data-seg="SMB CA" data-n="emilio posada"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Emilio Posada</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$66k</td><td class="y">$12k</td></tr>
+<tr data-seg="SMB CA" data-n="petro klishch"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Petro Klishch</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$14k</td><td class="r">$65k</td></tr>
+<tr data-seg="SMB CA" data-n="didi fuchs"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Didi Fuchs</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$24k</td><td class="r">$55k</td></tr>
+<tr data-seg="SMB CA" data-n="jerica cruise"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Jerica Cruise</td><td>$59k</td><td>$0</td><td class="r">0%</td><td>$3k</td><td class="r">$56k</td></tr>
+<tr data-seg="SMB CA" data-n="jake wayland"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Jake Wayland</td><td>$66k</td><td>$0</td><td class="r">0%</td><td>$78k</td><td class="g">Covered</td></tr>
+<tr data-seg="SMB CA" data-n="magdalena ganame"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Magdalena Ganame</td><td>$75k</td><td>$0</td><td class="r">0%</td><td>$21k</td><td class="r">$53k</td></tr>
+<tr data-seg="SMB CA" data-n="will webster"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Will Webster</td><td>$62k</td><td>$0</td><td class="r">0%</td><td>$19k</td><td class="y">$44k</td></tr>
+<tr data-seg="SMB CA" data-n="sonny policelli"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Sonny Policelli</td><td>$62k</td><td>$0</td><td class="r">0%</td><td>$50k</td><td class="y">$12k</td></tr>
+<tr data-seg="SMB CA" data-n="aiden tighe"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Aiden Tighe</td><td>$62k</td><td>$0</td><td class="r">0%</td><td>$59k</td><td class="y">$3k</td></tr>
+<tr data-seg="SMB CA" data-n="kristen ivanoff"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Kristen Ivanoff</td><td>$62k</td><td>$0</td><td class="r">0%</td><td>$37k</td><td class="y">$25k</td></tr>
+<tr data-seg="SMB CA" data-n="sammy toggas"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Sammy Toggas</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$123k</td><td class="g">Covered</td></tr>
+<tr data-seg="SMB CA" data-n="jake simone"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Jake Simone</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$100k</td><td class="g">Covered</td></tr>
+<tr data-seg="SMB CA" data-n="michelangelo robinson"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Michelangelo Robinson</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$9k</td><td class="r">$70k</td></tr>
+<tr data-seg="SMB CA" data-n="kayla herold"><td>SMB CA</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Kayla Herold</td><td>$33k</td><td>$0</td><td class="r">0%</td><td>$7k</td><td class="y">$26k</td></tr>
+<tr class="grp-hdr"><td colspan="8">SMB Growth</td></tr>
+<tr data-seg="SMB Growth" data-n="elizabeth carrier"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Elizabeth Carrier</td><td>$128k</td><td>$95k</td><td class="g">74%</td><td>$32k</td><td class="y">$873</td></tr>
+<tr data-seg="SMB Growth" data-n="keara johnston"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Keara Johnston</td><td>$92k</td><td>$48k</td><td class="g">52%</td><td>$24k</td><td class="y">$21k</td></tr>
+<tr data-seg="SMB Growth" data-n="elena link"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Elena Link</td><td>$128k</td><td>$41k</td><td class="g">32%</td><td>$44k</td><td class="y">$43k</td></tr>
+<tr data-seg="SMB Growth" data-n="caleb spegman"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Caleb Spegman</td><td>$154k</td><td>$47k</td><td class="g">31%</td><td>$62k</td><td class="y">$45k</td></tr>
+<tr data-seg="SMB Growth" data-n="natalie kohn"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Natalie Kohn</td><td>$128k</td><td>$39k</td><td class="g">30%</td><td>$52k</td><td class="y">$37k</td></tr>
+<tr data-seg="SMB Growth" data-n="chris sweeney"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Chris Sweeney</td><td>$154k</td><td>$37k</td><td class="y">24%</td><td>$61k</td><td class="r">$57k</td></tr>
+<tr data-seg="SMB Growth" data-n="sean fitzgerald"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Sean Fitzgerald</td><td>$117k</td><td>$28k</td><td class="y">24%</td><td>$35k</td><td class="r">$54k</td></tr>
+<tr data-seg="SMB Growth" data-n="brendan march"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Brendan March</td><td>$154k</td><td>$33k</td><td class="y">22%</td><td>$89k</td><td class="y">$31k</td></tr>
+<tr data-seg="SMB Growth" data-n="kirby ford"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Kirby Ford</td><td>$128k</td><td>$24k</td><td class="y">19%</td><td>$59k</td><td class="y">$45k</td></tr>
+<tr data-seg="SMB Growth" data-n="mathews oliveira"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Mathews Oliveira</td><td>$128k</td><td>$24k</td><td class="y">18%</td><td>$47k</td><td class="r">$57k</td></tr>
+<tr data-seg="SMB Growth" data-n="bolton kirkof"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Bolton Kirkof</td><td>$111k</td><td>$19k</td><td class="y">17%</td><td>$33k</td><td class="r">$59k</td></tr>
+<tr data-seg="SMB Growth" data-n="bianca abbott"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Bianca Abbott</td><td>$128k</td><td>$16k</td><td class="r">12%</td><td>$18k</td><td class="r">$94k</td></tr>
+<tr data-seg="SMB Growth" data-n="peter kent"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Peter Kent</td><td>$116k</td><td>$13k</td><td class="r">12%</td><td>$34k</td><td class="r">$68k</td></tr>
+<tr data-seg="SMB Growth" data-n="trent corbin"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Trent Corbin</td><td>$165k</td><td>$14k</td><td class="r">8%</td><td>$29k</td><td class="r">$122k</td></tr>
+<tr data-seg="SMB Growth" data-n="doug shafer"><td>SMB Growth</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Doug Shafer</td><td>$128k</td><td>$8k</td><td class="r">7%</td><td>$65k</td><td class="r">$55k</td></tr>
+</tbody></table>
+</div>
+<div id="ro" class="tc">
+<div class="fr"><label>Office:</label><select id="os" onchange="filtO()"><option value="">All Offices</option><option>CA Atlanta</option><option>CA Broadway</option><option>CA Charlotte</option><option>CA Chicago</option><option>CA Comm - East</option><option>CA Comm - West</option><option>CA GB - North</option><option>CA GB - South</option><option>CA Maple</option><option>CA Miami</option><option>CA Toronto</option><option>CA Vice</option><option>Enterprise Growth - ECS</option><option>Growth ATX & Chicago</option><option>Growth Miami</option><option>Growth NYC & DC</option><option>Growth SMB East</option><option>Growth SMB West</option><option>Growth Toronto</option></select><input type="text" id="ot" placeholder="Search rep…" oninput="filtO()"></div>
+<table id="rot"><thead><tr><th>Office</th><th>Rep</th><th>Segment</th><th>Quota</th><th>Sales</th><th>Att%</th><th>Wtd Forecast</th><th>Gap</th></tr></thead><tbody>
+<tr class="grp-hdr" data-h="CA Atlanta"><td colspan="8">CA Atlanta</td></tr>
+<tr data-o="CA Atlanta" data-n="bella peck"><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Bella Peck</td><td>SMB CA</td><td>$73k</td><td>$14k</td><td class="y">19%</td><td>$43k</td><td class="y">$15k</td></tr>
+<tr data-o="CA Atlanta" data-n="danny king"><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Danny King</td><td>SMB CA</td><td>$83k</td><td>$0</td><td class="r">0%</td><td>$34k</td><td class="y">$49k</td></tr>
+<tr data-o="CA Atlanta" data-n="maddie bentley"><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Maddie Bentley</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$33k</td><td class="y">$46k</td></tr>
+<tr data-o="CA Atlanta" data-n="robin bias"><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Robin Bias</td><td>SMB CA</td><td>$94k</td><td>$0</td><td class="r">0%</td><td>$57k</td><td class="y">$37k</td></tr>
+<tr data-o="CA Atlanta" data-n="simren bhatia"><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Simren Bhatia</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$14k</td><td class="r">$64k</td></tr>
+<tr data-o="CA Atlanta" data-n="lily martin"><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Lily Martin</td><td>SMB CA</td><td>$72k</td><td>$0</td><td class="r">0%</td><td>$39k</td><td class="y">$33k</td></tr>
+<tr data-o="CA Atlanta" data-n="jack harrison"><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>Jack Harrison</td><td>SMB CA</td><td>$72k</td><td>$0</td><td class="r">0%</td><td>$48k</td><td class="y">$24k</td></tr>
+<tr class="grp-hdr" data-h="CA Broadway"><td colspan="8">CA Broadway</td></tr>
+<tr data-o="CA Broadway" data-n="kelley levis"><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Kelley Levis</td><td>SMB CA</td><td>$83k</td><td>$19k</td><td class="y">23%</td><td>$22k</td><td class="y">$43k</td></tr>
+<tr data-o="CA Broadway" data-n="liam rothberg"><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Liam Rothberg</td><td>SMB CA</td><td>$79k</td><td>$15k</td><td class="y">19%</td><td>$66k</td><td class="g">Covered</td></tr>
+<tr data-o="CA Broadway" data-n="christian montgomery"><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Christian Montgomery</td><td>SMB CA</td><td>$94k</td><td>$18k</td><td class="y">19%</td><td>$34k</td><td class="y">$42k</td></tr>
+<tr data-o="CA Broadway" data-n="marcus thornburn"><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Marcus Thornburn</td><td>SMB CA</td><td>$94k</td><td>$0</td><td class="r">0%</td><td>$57k</td><td class="y">$37k</td></tr>
+<tr data-o="CA Broadway" data-n="lily konik"><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Lily Konik</td><td>SMB CA</td><td>$94k</td><td>$0</td><td class="r">0%</td><td>$10k</td><td class="r">$84k</td></tr>
+<tr data-o="CA Broadway" data-n="lauryn stetson"><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Lauryn Stetson</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$10k</td><td class="r">$69k</td></tr>
+<tr data-o="CA Broadway" data-n="vanessa perez"><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Vanessa Perez</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$22k</td><td class="r">$57k</td></tr>
+<tr data-o="CA Broadway" data-n="ellie birgbauer"><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>Ellie Birgbauer</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$12k</td><td class="r">$67k</td></tr>
+<tr class="grp-hdr" data-h="CA Charlotte"><td colspan="8">CA Charlotte</td></tr>
+<tr data-o="CA Charlotte" data-n="benjamin wise"><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Benjamin Wise</td><td>SMB CA</td><td>$143k</td><td>$45k</td><td class="g">32%</td><td>$26k</td><td class="r">$72k</td></tr>
+<tr data-o="CA Charlotte" data-n="adrian tinoco"><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Adrian Tinoco</td><td>SMB CA</td><td>$94k</td><td>$20k</td><td class="y">21%</td><td>$25k</td><td class="y">$49k</td></tr>
+<tr data-o="CA Charlotte" data-n="emily froman"><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Emily Froman</td><td>SMB CA</td><td>$109k</td><td>$10k</td><td class="r">9%</td><td>$176k</td><td class="g">Covered</td></tr>
+<tr data-o="CA Charlotte" data-n="brendan murphy"><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Brendan Murphy</td><td>SMB CA</td><td>$94k</td><td>$0</td><td class="r">0%</td><td>$50k</td><td class="y">$44k</td></tr>
+<tr data-o="CA Charlotte" data-n="anabella hering"><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Anabella Hering</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$24k</td><td class="r">$54k</td></tr>
+<tr data-o="CA Charlotte" data-n="harrison clark"><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Harrison Clark</td><td>SMB CA</td><td>$59k</td><td>$0</td><td class="r">0%</td><td>$4k</td><td class="r">$55k</td></tr>
+<tr data-o="CA Charlotte" data-n="riley mitchell"><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>Riley Mitchell</td><td>SMB CA</td><td>$33k</td><td>$0</td><td class="r">0%</td><td>$0</td><td class="y">$33k</td></tr>
+<tr class="grp-hdr" data-h="CA Chicago"><td colspan="8">CA Chicago</td></tr>
+<tr data-o="CA Chicago" data-n="will wieder"><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Will Wieder</td><td>SMB CA</td><td>$83k</td><td>$94k</td><td class="g">113%</td><td>$37k</td><td class="g">QUOTA!</td></tr>
+<tr data-o="CA Chicago" data-n="stefan grbic"><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Stefan Grbic</td><td>SMB CA</td><td>$94k</td><td>$18k</td><td class="y">19%</td><td>$27k</td><td class="y">$49k</td></tr>
+<tr data-o="CA Chicago" data-n="elizabeth stendler"><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Elizabeth Stendler</td><td>SMB CA</td><td>$79k</td><td>$15k</td><td class="y">19%</td><td>$68k</td><td class="g">Covered</td></tr>
+<tr data-o="CA Chicago" data-n="elle hansen"><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Elle Hansen</td><td>SMB CA</td><td>$94k</td><td>$13k</td><td class="r">14%</td><td>$17k</td><td class="r">$64k</td></tr>
+<tr data-o="CA Chicago" data-n="alison host"><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Alison Host</td><td>SMB CA</td><td>$94k</td><td>$12k</td><td class="r">13%</td><td>$62k</td><td class="y">$20k</td></tr>
+<tr data-o="CA Chicago" data-n="connor saavedra"><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Connor Saavedra</td><td>SMB CA</td><td>$94k</td><td>$0</td><td class="r">0%</td><td>$66k</td><td class="y">$28k</td></tr>
+<tr data-o="CA Chicago" data-n="annie wolf"><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Annie Wolf</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$35k</td><td class="y">$44k</td></tr>
+<tr data-o="CA Chicago" data-n="baran erim"><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Baran Erim</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$5k</td><td class="r">$73k</td></tr>
+<tr data-o="CA Chicago" data-n="anikka koll"><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Anikka Koll</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$18k</td><td class="r">$61k</td></tr>
+<tr data-o="CA Chicago" data-n="owen o'malley"><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>Owen O'Malley</td><td>SMB CA</td><td>$33k</td><td>$0</td><td class="r">0%</td><td>$1k</td><td class="y">$31k</td></tr>
+<tr class="grp-hdr" data-h="CA Comm - East"><td colspan="8">CA Comm - East</td></tr>
+<tr data-o="CA Comm - East" data-n="kendrick gorodisher"><td style="font-size:12px;color:#9ca3af;">CA Comm - East</td><td>Kendrick Gorodisher</td><td>MM CA</td><td>$150k</td><td>$20k</td><td class="r">13%</td><td>$29k</td><td class="r">$101k</td></tr>
+<tr data-o="CA Comm - East" data-n="shannon foley"><td style="font-size:12px;color:#9ca3af;">CA Comm - East</td><td>Shannon Foley</td><td>MM CA</td><td>$130k</td><td>$15k</td><td class="r">12%</td><td>$16k</td><td class="r">$99k</td></tr>
+<tr data-o="CA Comm - East" data-n="dominic farina"><td style="font-size:12px;color:#9ca3af;">CA Comm - East</td><td>Dominic Farina</td><td>MM CA</td><td>$115k</td><td>$0</td><td class="r">0%</td><td>$22k</td><td class="r">$93k</td></tr>
+<tr data-o="CA Comm - East" data-n="connor whalen"><td style="font-size:12px;color:#9ca3af;">CA Comm - East</td><td>Connor Whalen</td><td>MM CA</td><td>$140k</td><td>$0</td><td class="r">0%</td><td>$15k</td><td class="r">$125k</td></tr>
+<tr data-o="CA Comm - East" data-n="andrew athens"><td style="font-size:12px;color:#9ca3af;">CA Comm - East</td><td>Andrew Athens</td><td>MM CA</td><td>$130k</td><td>$0</td><td class="r">0%</td><td>$36k</td><td class="r">$94k</td></tr>
+<tr class="grp-hdr" data-h="CA Comm - West"><td colspan="8">CA Comm - West</td></tr>
+<tr data-o="CA Comm - West" data-n="james o'brien"><td style="font-size:12px;color:#9ca3af;">CA Comm - West</td><td>James O'Brien</td><td>MM CA</td><td>$119k</td><td>$58k</td><td class="g">49%</td><td>$41k</td><td class="y">$20k</td></tr>
+<tr data-o="CA Comm - West" data-n="sophie seneker"><td style="font-size:12px;color:#9ca3af;">CA Comm - West</td><td>Sophie Seneker</td><td>MM CA</td><td>$130k</td><td>$42k</td><td class="g">32%</td><td>$4k</td><td class="r">$84k</td></tr>
+<tr data-o="CA Comm - West" data-n="katie pringle"><td style="font-size:12px;color:#9ca3af;">CA Comm - West</td><td>Katie Pringle</td><td>MM CA</td><td>$130k</td><td>$5k</td><td class="r">4%</td><td>$27k</td><td class="r">$98k</td></tr>
+<tr data-o="CA Comm - West" data-n="baela savioz"><td style="font-size:12px;color:#9ca3af;">CA Comm - West</td><td>Baela Savioz</td><td>MM CA</td><td>$115k</td><td>$5k</td><td class="r">4%</td><td>$55k</td><td class="r">$55k</td></tr>
+<tr data-o="CA Comm - West" data-n="ayesha wallia"><td style="font-size:12px;color:#9ca3af;">CA Comm - West</td><td>Ayesha Wallia</td><td>MM CA</td><td>$150k</td><td>$0</td><td class="r">0%</td><td>$61k</td><td class="r">$89k</td></tr>
+<tr class="grp-hdr" data-h="CA GB - North"><td colspan="8">CA GB - North</td></tr>
+<tr data-o="CA GB - North" data-n="marc shanks"><td style="font-size:12px;color:#9ca3af;">CA GB - North</td><td>Marc Shanks</td><td>MM CA</td><td>$137k</td><td>$26k</td><td class="y">19%</td><td>$51k</td><td class="r">$60k</td></tr>
+<tr data-o="CA GB - North" data-n="jessica schnabel"><td style="font-size:12px;color:#9ca3af;">CA GB - North</td><td>Jessica Schnabel</td><td>MM CA</td><td>$100k</td><td>$18k</td><td class="y">18%</td><td>$187k</td><td class="g">Covered</td></tr>
+<tr data-o="CA GB - North" data-n="natasa kubura"><td style="font-size:12px;color:#9ca3af;">CA GB - North</td><td>Natasa Kubura</td><td>MM CA</td><td>$150k</td><td>$0</td><td class="r">0%</td><td>$32k</td><td class="r">$118k</td></tr>
+<tr data-o="CA GB - North" data-n="keifer macinnes"><td style="font-size:12px;color:#9ca3af;">CA GB - North</td><td>Keifer MacInnes</td><td>MM CA</td><td>$133k</td><td>$0</td><td class="r">0%</td><td>$26k</td><td class="r">$107k</td></tr>
+<tr class="grp-hdr" data-h="CA GB - South"><td colspan="8">CA GB - South</td></tr>
+<tr data-o="CA GB - South" data-n="bianca falconi"><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Bianca Falconi</td><td>MM CA</td><td>$115k</td><td>$62k</td><td class="g">54%</td><td>$162k</td><td class="g">Covered</td></tr>
+<tr data-o="CA GB - South" data-n="ella george"><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Ella George</td><td>MM CA</td><td>$150k</td><td>$57k</td><td class="g">38%</td><td>$39k</td><td class="r">$54k</td></tr>
+<tr data-o="CA GB - South" data-n="emilie robinson lalonde"><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Emilie Robinson Lalonde</td><td>MM CA</td><td>$150k</td><td>$0</td><td class="r">0%</td><td>$23k</td><td class="r">$127k</td></tr>
+<tr data-o="CA GB - South" data-n="tyler winther"><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Tyler Winther</td><td>MM CA</td><td>$150k</td><td>$0</td><td class="r">0%</td><td>$8k</td><td class="r">$142k</td></tr>
+<tr data-o="CA GB - South" data-n="tiger ashtiani"><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Tiger Ashtiani</td><td>MM CA</td><td>$140k</td><td>$0</td><td class="r">0%</td><td>$18k</td><td class="r">$122k</td></tr>
+<tr data-o="CA GB - South" data-n="claire driscol"><td style="font-size:12px;color:#9ca3af;">CA GB - South</td><td>Claire Driscol</td><td>MM CA</td><td>$54k</td><td>$0</td><td class="r">0%</td><td>$3k</td><td class="r">$51k</td></tr>
+<tr class="grp-hdr" data-h="CA Maple"><td colspan="8">CA Maple</td></tr>
+<tr data-o="CA Maple" data-n="nicolas poveda torres"><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Nicolas Poveda Torres</td><td>SMB CA</td><td>$75k</td><td>$38k</td><td class="g">51%</td><td>$51k</td><td class="g">Covered</td></tr>
+<tr data-o="CA Maple" data-n="john kim"><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>John Kim</td><td>SMB CA</td><td>$62k</td><td>$7k</td><td class="r">10%</td><td>$19k</td><td class="y">$37k</td></tr>
+<tr data-o="CA Maple" data-n="yarin gurevich"><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Yarin Gurevich</td><td>SMB CA</td><td>$75k</td><td>$5k</td><td class="r">7%</td><td>$44k</td><td class="y">$25k</td></tr>
+<tr data-o="CA Maple" data-n="liza alexanderova"><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Liza Alexanderova</td><td>SMB CA</td><td>$75k</td><td>$0</td><td class="r">0%</td><td>$24k</td><td class="r">$51k</td></tr>
+<tr data-o="CA Maple" data-n="abdullah imran"><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Abdullah Imran</td><td>SMB CA</td><td>$62k</td><td>$0</td><td class="r">0%</td><td>$25k</td><td class="y">$37k</td></tr>
+<tr data-o="CA Maple" data-n="mohammad malik"><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Mohammad Malik</td><td>SMB CA</td><td>$57k</td><td>$0</td><td class="r">0%</td><td>$0</td><td class="r">$57k</td></tr>
+<tr data-o="CA Maple" data-n="daniel ojeda"><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>Daniel Ojeda</td><td>SMB CA</td><td>$59k</td><td>$0</td><td class="r">0%</td><td>$10k</td><td class="y">$49k</td></tr>
+<tr class="grp-hdr" data-h="CA Miami"><td colspan="8">CA Miami</td></tr>
+<tr data-o="CA Miami" data-n="megan mannix"><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Megan Mannix</td><td>SMB CA</td><td>$94k</td><td>$66k</td><td class="g">70%</td><td>$40k</td><td class="g">Covered</td></tr>
+<tr data-o="CA Miami" data-n="ian lewis"><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Ian Lewis</td><td>SMB CA</td><td>$143k</td><td>$36k</td><td class="g">25%</td><td>$21k</td><td class="r">$86k</td></tr>
+<tr data-o="CA Miami" data-n="emilio posada"><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Emilio Posada</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$66k</td><td class="y">$12k</td></tr>
+<tr data-o="CA Miami" data-n="petro klishch"><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Petro Klishch</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$14k</td><td class="r">$65k</td></tr>
+<tr data-o="CA Miami" data-n="didi fuchs"><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Didi Fuchs</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$24k</td><td class="r">$55k</td></tr>
+<tr data-o="CA Miami" data-n="jerica cruise"><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>Jerica Cruise</td><td>SMB CA</td><td>$59k</td><td>$0</td><td class="r">0%</td><td>$3k</td><td class="r">$56k</td></tr>
+<tr class="grp-hdr" data-h="CA Toronto"><td colspan="8">CA Toronto</td></tr>
+<tr data-o="CA Toronto" data-n="dawson bly"><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Dawson Bly</td><td>SMB CA</td><td>$75k</td><td>$21k</td><td class="g">28%</td><td>$64k</td><td class="g">Covered</td></tr>
+<tr data-o="CA Toronto" data-n="liam quinn"><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Liam Quinn</td><td>SMB CA</td><td>$62k</td><td>$9k</td><td class="r">14%</td><td>$7k</td><td class="y">$46k</td></tr>
+<tr data-o="CA Toronto" data-n="jake wayland"><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Jake Wayland</td><td>SMB CA</td><td>$66k</td><td>$0</td><td class="r">0%</td><td>$78k</td><td class="g">Covered</td></tr>
+<tr data-o="CA Toronto" data-n="magdalena ganame"><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Magdalena Ganame</td><td>SMB CA</td><td>$75k</td><td>$0</td><td class="r">0%</td><td>$21k</td><td class="r">$53k</td></tr>
+<tr data-o="CA Toronto" data-n="will webster"><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Will Webster</td><td>SMB CA</td><td>$62k</td><td>$0</td><td class="r">0%</td><td>$19k</td><td class="y">$44k</td></tr>
+<tr data-o="CA Toronto" data-n="sonny policelli"><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Sonny Policelli</td><td>SMB CA</td><td>$62k</td><td>$0</td><td class="r">0%</td><td>$50k</td><td class="y">$12k</td></tr>
+<tr data-o="CA Toronto" data-n="aiden tighe"><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Aiden Tighe</td><td>SMB CA</td><td>$62k</td><td>$0</td><td class="r">0%</td><td>$59k</td><td class="y">$3k</td></tr>
+<tr data-o="CA Toronto" data-n="kristen ivanoff"><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>Kristen Ivanoff</td><td>SMB CA</td><td>$62k</td><td>$0</td><td class="r">0%</td><td>$37k</td><td class="y">$25k</td></tr>
+<tr class="grp-hdr" data-h="CA Vice"><td colspan="8">CA Vice</td></tr>
+<tr data-o="CA Vice" data-n="yusuf ford"><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Yusuf Ford</td><td>SMB CA</td><td>$94k</td><td>$10k</td><td class="r">11%</td><td>$26k</td><td class="r">$57k</td></tr>
+<tr data-o="CA Vice" data-n="roberto silva"><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Roberto Silva</td><td>SMB CA</td><td>$109k</td><td>$5k</td><td class="r">5%</td><td>$50k</td><td class="r">$53k</td></tr>
+<tr data-o="CA Vice" data-n="sammy toggas"><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Sammy Toggas</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$123k</td><td class="g">Covered</td></tr>
+<tr data-o="CA Vice" data-n="jake simone"><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Jake Simone</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$100k</td><td class="g">Covered</td></tr>
+<tr data-o="CA Vice" data-n="michelangelo robinson"><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Michelangelo Robinson</td><td>SMB CA</td><td>$79k</td><td>$0</td><td class="r">0%</td><td>$9k</td><td class="r">$70k</td></tr>
+<tr data-o="CA Vice" data-n="kayla herold"><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>Kayla Herold</td><td>SMB CA</td><td>$33k</td><td>$0</td><td class="r">0%</td><td>$7k</td><td class="y">$26k</td></tr>
+<tr class="grp-hdr" data-h="Enterprise Growth - ECS"><td colspan="8">Enterprise Growth - ECS</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="zak santoemma"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Zak Santoemma</td><td>ECS</td><td>$107k</td><td>$100k</td><td class="g">93%</td><td>$184k</td><td class="g">Covered</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="ciara healy"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Ciara Healy</td><td>ECS</td><td>$112k</td><td>$70k</td><td class="g">62%</td><td>$179k</td><td class="g">Covered</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="candice lee"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Candice Lee</td><td>ECS</td><td>$170k</td><td>$75k</td><td class="g">44%</td><td>$278k</td><td class="g">Covered</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="clare howley"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Clare Howley</td><td>ECS</td><td>$148k</td><td>$51k</td><td class="g">35%</td><td>$301k</td><td class="g">Covered</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="ryan oberst"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Ryan Oberst</td><td>ECS</td><td>$128k</td><td>$27k</td><td class="y">21%</td><td>$155k</td><td class="g">Covered</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="jacqueline pando"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Jacqueline Pando</td><td>ECS</td><td>$142k</td><td>$14k</td><td class="r">10%</td><td>$219k</td><td class="g">Covered</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="andie weathers"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Andie Weathers</td><td>ECS</td><td>$170k</td><td>$8k</td><td class="r">5%</td><td>$270k</td><td class="g">Covered</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="lawrence vogel"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Lawrence Vogel</td><td>ECS</td><td>$145k</td><td>$2k</td><td class="r">1%</td><td>$119k</td><td class="y">$24k</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="ryan seid"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Ryan Seid</td><td>ECS</td><td>$115k</td><td>$0</td><td class="r">0%</td><td>$177k</td><td class="g">Covered</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="maya porterfield"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Maya Porterfield</td><td>ECS</td><td>$112k</td><td>$0</td><td class="r">0%</td><td>$103k</td><td class="y">$10k</td></tr>
+<tr data-o="Enterprise Growth - ECS" data-n="luke bakke"><td style="font-size:12px;color:#9ca3af;">Enterprise Growth - ECS</td><td>Luke Bakke</td><td>ECS</td><td>$105k</td><td>$0</td><td class="r">0%</td><td>$276k</td><td class="g">Covered</td></tr>
+<tr class="grp-hdr" data-h="Growth ATX & Chicago"><td colspan="8">Growth ATX & Chicago</td></tr>
+<tr data-o="Growth ATX & Chicago" data-n="libby cocagne"><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Libby Cocagne</td><td>MM Growth</td><td>$142k</td><td>$38k</td><td class="g">27%</td><td>$104k</td><td class="y">$67</td></tr>
+<tr data-o="Growth ATX & Chicago" data-n="christie horgan"><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Christie Horgan</td><td>MM Growth</td><td>$166k</td><td>$40k</td><td class="y">24%</td><td>$146k</td><td class="g">Covered</td></tr>
+<tr data-o="Growth ATX & Chicago" data-n="jay moore"><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Jay Moore</td><td>MM Growth</td><td>$116k</td><td>$21k</td><td class="y">18%</td><td>$13k</td><td class="r">$82k</td></tr>
+<tr data-o="Growth ATX & Chicago" data-n="brooklynn milone"><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Brooklynn Milone</td><td>MM Growth</td><td>$142k</td><td>$25k</td><td class="y">17%</td><td>$88k</td><td class="y">$29k</td></tr>
+<tr data-o="Growth ATX & Chicago" data-n="katrina pangilinan"><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Katrina Pangilinan</td><td>MM Growth</td><td>$166k</td><td>$23k</td><td class="r">14%</td><td>$70k</td><td class="r">$74k</td></tr>
+<tr data-o="Growth ATX & Chicago" data-n="meredith dicker"><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Meredith Dicker</td><td>MM Growth</td><td>$153k</td><td>$20k</td><td class="r">13%</td><td>$130k</td><td class="y">$3k</td></tr>
+<tr data-o="Growth ATX & Chicago" data-n="peter fisher"><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Peter Fisher</td><td>MM Growth</td><td>$153k</td><td>$16k</td><td class="r">10%</td><td>$96k</td><td class="y">$41k</td></tr>
+<tr data-o="Growth ATX & Chicago" data-n="patrick jensen"><td style="font-size:12px;color:#9ca3af;">Growth ATX & Chicago</td><td>Patrick Jensen</td><td>MM Growth</td><td>$116k</td><td>$4k</td><td class="r">3%</td><td>$6k</td><td class="r">$106k</td></tr>
+<tr class="grp-hdr" data-h="Growth Miami"><td colspan="8">Growth Miami</td></tr>
+<tr data-o="Growth Miami" data-n="andres castellanos"><td style="font-size:12px;color:#9ca3af;">Growth Miami</td><td>Andres Castellanos</td><td>MM Growth</td><td>$116k</td><td>$49k</td><td class="g">43%</td><td>$125k</td><td class="g">Covered</td></tr>
+<tr data-o="Growth Miami" data-n="alegria rosales"><td style="font-size:12px;color:#9ca3af;">Growth Miami</td><td>Alegria Rosales</td><td>MM Growth</td><td>$128k</td><td>$51k</td><td class="g">40%</td><td>$61k</td><td class="y">$15k</td></tr>
+<tr data-o="Growth Miami" data-n="vinícius barbin"><td style="font-size:12px;color:#9ca3af;">Growth Miami</td><td>Vinícius Barbin</td><td>MM Growth</td><td>$110k</td><td>$20k</td><td class="y">18%</td><td>$55k</td><td class="y">$35k</td></tr>
+<tr data-o="Growth Miami" data-n="hannah call"><td style="font-size:12px;color:#9ca3af;">Growth Miami</td><td>Hannah Call</td><td>MM Growth</td><td>$142k</td><td>$14k</td><td class="r">10%</td><td>$39k</td><td class="r">$89k</td></tr>
+<tr class="grp-hdr" data-h="Growth NYC & DC"><td colspan="8">Growth NYC & DC</td></tr>
+<tr data-o="Growth NYC & DC" data-n="justin koroneos"><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Justin Koroneos</td><td>MM Growth</td><td>$142k</td><td>$22k</td><td class="y">16%</td><td>$51k</td><td class="r">$68k</td></tr>
+<tr data-o="Growth NYC & DC" data-n="joseph greenwald"><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Joseph Greenwald</td><td>MM Growth</td><td>$142k</td><td>$23k</td><td class="y">16%</td><td>$70k</td><td class="y">$49k</td></tr>
+<tr data-o="Growth NYC & DC" data-n="linnhe kapner"><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Linnhe Kapner</td><td>MM Growth</td><td>$116k</td><td>$9k</td><td class="r">7%</td><td>$35k</td><td class="r">$73k</td></tr>
+<tr data-o="Growth NYC & DC" data-n="katelyn essey"><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Katelyn Essey</td><td>MM Growth</td><td>$142k</td><td>$8k</td><td class="r">6%</td><td>$64k</td><td class="r">$69k</td></tr>
+<tr data-o="Growth NYC & DC" data-n="muhammed hussain"><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Muhammed Hussain</td><td>MM Growth</td><td>$153k</td><td>$6k</td><td class="r">4%</td><td>$50k</td><td class="r">$96k</td></tr>
+<tr data-o="Growth NYC & DC" data-n="erica mcdermott"><td style="font-size:12px;color:#9ca3af;">Growth NYC & DC</td><td>Erica McDermott</td><td>MM Growth</td><td>$153k</td><td>$3k</td><td class="r">2%</td><td>$51k</td><td class="r">$99k</td></tr>
+<tr class="grp-hdr" data-h="Growth SMB East"><td colspan="8">Growth SMB East</td></tr>
+<tr data-o="Growth SMB East" data-n="elizabeth carrier"><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Elizabeth Carrier</td><td>SMB Growth</td><td>$128k</td><td>$95k</td><td class="g">74%</td><td>$32k</td><td class="y">$873</td></tr>
+<tr data-o="Growth SMB East" data-n="keara johnston"><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Keara Johnston</td><td>SMB Growth</td><td>$92k</td><td>$48k</td><td class="g">52%</td><td>$24k</td><td class="y">$21k</td></tr>
+<tr data-o="Growth SMB East" data-n="sean fitzgerald"><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Sean Fitzgerald</td><td>SMB Growth</td><td>$117k</td><td>$28k</td><td class="y">24%</td><td>$35k</td><td class="r">$54k</td></tr>
+<tr data-o="Growth SMB East" data-n="brendan march"><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Brendan March</td><td>SMB Growth</td><td>$154k</td><td>$33k</td><td class="y">22%</td><td>$89k</td><td class="y">$31k</td></tr>
+<tr data-o="Growth SMB East" data-n="kirby ford"><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Kirby Ford</td><td>SMB Growth</td><td>$128k</td><td>$24k</td><td class="y">19%</td><td>$59k</td><td class="y">$45k</td></tr>
+<tr data-o="Growth SMB East" data-n="mathews oliveira"><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Mathews Oliveira</td><td>SMB Growth</td><td>$128k</td><td>$24k</td><td class="y">18%</td><td>$47k</td><td class="r">$57k</td></tr>
+<tr data-o="Growth SMB East" data-n="bolton kirkof"><td style="font-size:12px;color:#9ca3af;">Growth SMB East</td><td>Bolton Kirkof</td><td>SMB Growth</td><td>$111k</td><td>$19k</td><td class="y">17%</td><td>$33k</td><td class="r">$59k</td></tr>
+<tr class="grp-hdr" data-h="Growth SMB West"><td colspan="8">Growth SMB West</td></tr>
+<tr data-o="Growth SMB West" data-n="elena link"><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Elena Link</td><td>SMB Growth</td><td>$128k</td><td>$41k</td><td class="g">32%</td><td>$44k</td><td class="y">$43k</td></tr>
+<tr data-o="Growth SMB West" data-n="caleb spegman"><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Caleb Spegman</td><td>SMB Growth</td><td>$154k</td><td>$47k</td><td class="g">31%</td><td>$62k</td><td class="y">$45k</td></tr>
+<tr data-o="Growth SMB West" data-n="natalie kohn"><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Natalie Kohn</td><td>SMB Growth</td><td>$128k</td><td>$39k</td><td class="g">30%</td><td>$52k</td><td class="y">$37k</td></tr>
+<tr data-o="Growth SMB West" data-n="chris sweeney"><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Chris Sweeney</td><td>SMB Growth</td><td>$154k</td><td>$37k</td><td class="y">24%</td><td>$61k</td><td class="r">$57k</td></tr>
+<tr data-o="Growth SMB West" data-n="bianca abbott"><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Bianca Abbott</td><td>SMB Growth</td><td>$128k</td><td>$16k</td><td class="r">12%</td><td>$18k</td><td class="r">$94k</td></tr>
+<tr data-o="Growth SMB West" data-n="peter kent"><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Peter Kent</td><td>SMB Growth</td><td>$116k</td><td>$13k</td><td class="r">12%</td><td>$34k</td><td class="r">$68k</td></tr>
+<tr data-o="Growth SMB West" data-n="trent corbin"><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Trent Corbin</td><td>SMB Growth</td><td>$165k</td><td>$14k</td><td class="r">8%</td><td>$29k</td><td class="r">$122k</td></tr>
+<tr data-o="Growth SMB West" data-n="doug shafer"><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>Doug Shafer</td><td>SMB Growth</td><td>$128k</td><td>$8k</td><td class="r">7%</td><td>$65k</td><td class="r">$55k</td></tr>
+<tr class="grp-hdr" data-h="Growth Toronto"><td colspan="8">Growth Toronto</td></tr>
+<tr data-o="Growth Toronto" data-n="nawal masoud"><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>Nawal Masoud</td><td>MM Growth</td><td>$102k</td><td>$32k</td><td class="g">32%</td><td>$63k</td><td class="y">$6k</td></tr>
+<tr data-o="Growth Toronto" data-n="layal el masri"><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>Layal El Masri</td><td>MM Growth</td><td>$83k</td><td>$8k</td><td class="r">10%</td><td>$41k</td><td class="y">$34k</td></tr>
+<tr data-o="Growth Toronto" data-n="hayley shortly"><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>Hayley Shortly</td><td>MM Growth</td><td>$102k</td><td>$4k</td><td class="r">4%</td><td>$41k</td><td class="r">$56k</td></tr>
+<tr data-o="Growth Toronto" data-n="cole tishler"><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>Cole Tishler</td><td>MM Growth</td><td>$83k</td><td>$2k</td><td class="r">2%</td><td>$47k</td><td class="y">$35k</td></tr>
+</tbody></table>
+</div>
+<div id="nh" class="tc">
+<div class="sh">New Hires <span style="font-size:10px;color:#9ca3af;font-weight:400;text-transform:none;">· Claude - New Hires tab · AMER Weekly Analysis Google Sheet · Sorted by Attainment ↑</span></div>
+<div class="fr"><label>Office:</label><select id="nhs" onchange="filtNH()"><option value="">All Offices</option><option>CA Americas Commercial - East</option><option>CA Americas Commercial - West</option><option>CA Americas GB - North</option><option>CA Americas GB - South</option><option>CA Atlanta</option><option>CA Broadway</option><option>CA Charlotte</option><option>CA Chicago</option><option>CA Maple</option><option>CA Miami</option><option>CA Toronto</option><option>CA Vice</option><option>Growth ATX and Chicago</option><option>Growth Miami</option><option>Growth NYC and DC</option><option>Growth SMB West</option><option>Growth Toronto</option></select><input type="text" id="nht" placeholder="Search rep…" oninput="filtNH()"></div>
+<table id="nht_tbl"><thead><tr><th>Name</th><th>Segment</th><th>Office</th><th>Quota</th><th>Sales</th><th>Att%</th><th>Wtd Forecast</th><th>Gap</th></tr></thead><tbody>
+<tr data-o="CA Americas Commercial - East" data-n="dominic farina"><td><strong>Dominic Farina</strong></td><td style="font-size:12px;color:#9ca3af;">AE Lead</td><td style="font-size:12px;color:#9ca3af;">CA Americas Commercial - East</td><td>$115k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$22k</td><td class="y" style="text-align:center;">$93k</td></tr>
+<tr data-o="CA Americas Commercial - East" data-n="connor whalen"><td><strong>Connor Whalen</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas Commercial - East</td><td>$140k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$15k</td><td class="y" style="text-align:center;">$125k</td></tr>
+<tr data-o="CA Americas GB - North" data-n="natasa kubura"><td><strong>Natasa Kubura</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas GB - North</td><td>$150k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$32k</td><td class="y" style="text-align:center;">$118k</td></tr>
+<tr data-o="CA Americas Commercial - East" data-n="andrew athens"><td><strong>Andrew Athens</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas Commercial - East</td><td>$130k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$36k</td><td class="y" style="text-align:center;">$94k</td></tr>
+<tr data-o="CA Americas Commercial - West" data-n="ayesha wallia"><td><strong>Ayesha Wallia</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas Commercial - West</td><td>$150k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$61k</td><td class="y" style="text-align:center;">$89k</td></tr>
+<tr data-o="CA Americas GB - North" data-n="keifer macinnes"><td><strong>Keifer MacInnes</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas GB - North</td><td>$133k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$26k</td><td class="y" style="text-align:center;">$107k</td></tr>
+<tr data-o="CA Americas GB - South" data-n="emilie robinson lalonde"><td><strong>Emilie Robinson Lalonde</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas GB - South</td><td>$150k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$23k</td><td class="y" style="text-align:center;">$127k</td></tr>
+<tr data-o="CA Americas GB - South" data-n="tyler winther"><td><strong>Tyler Winther</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas GB - South</td><td>$150k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$8k</td><td class="y" style="text-align:center;">$142k</td></tr>
+<tr data-o="CA Americas GB - South" data-n="tiger ashtiani"><td><strong>Tiger Ashtiani</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas GB - South</td><td>$140k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$18k</td><td class="y" style="text-align:center;">$122k</td></tr>
+<tr data-o="CA Atlanta" data-n="danny king"><td><strong>Danny King</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>$83k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$34k</td><td class="y" style="text-align:center;">$49k</td></tr>
+<tr data-o="CA Atlanta" data-n="maddie bentley"><td><strong>Maddie Bentley</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>$79k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$33k</td><td class="y" style="text-align:center;">$46k</td></tr>
+<tr data-o="CA Atlanta" data-n="robin bias"><td><strong>Robin Bias</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>$94k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$57k</td><td class="y" style="text-align:center;">$37k</td></tr>
+<tr data-o="CA Atlanta" data-n="simren bhatia"><td><strong>Simren Bhatia</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>$79k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$14k</td><td class="y" style="text-align:center;">$64k</td></tr>
+<tr data-o="CA Atlanta" data-n="lily martin"><td><strong>Lily Martin</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>$72k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$39k</td><td class="y" style="text-align:center;">$33k</td></tr>
+<tr data-o="CA Atlanta" data-n="jack harrison"><td><strong>Jack Harrison</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Atlanta</td><td>$72k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$48k</td><td class="y" style="text-align:center;">$24k</td></tr>
+<tr data-o="CA Broadway" data-n="marcus thornburn"><td><strong>Marcus Thornburn</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>$94k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$57k</td><td class="y" style="text-align:center;">$37k</td></tr>
+<tr data-o="CA Broadway" data-n="lily konik"><td><strong>Lily Konik</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>$94k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$10k</td><td class="y" style="text-align:center;">$84k</td></tr>
+<tr data-o="CA Broadway" data-n="lauryn stetson"><td><strong>Lauryn Stetson</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>$79k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$10k</td><td class="y" style="text-align:center;">$69k</td></tr>
+<tr data-o="CA Broadway" data-n="vanessa perez"><td><strong>Vanessa Perez</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>$79k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$22k</td><td class="y" style="text-align:center;">$57k</td></tr>
+<tr data-o="CA Broadway" data-n="ellie birgbauer"><td><strong>Ellie Birgbauer</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Broadway</td><td>$79k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$12k</td><td class="y" style="text-align:center;">$67k</td></tr>
+<tr data-o="CA Charlotte" data-n="brendan murphy"><td><strong>Brendan Murphy</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>$94k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$50k</td><td class="y" style="text-align:center;">$44k</td></tr>
+<tr data-o="CA Charlotte" data-n="anabella hering"><td><strong>Anabella Hering</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>$79k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$24k</td><td class="y" style="text-align:center;">$54k</td></tr>
+<tr data-o="CA Charlotte" data-n="harrison clark"><td><strong>Harrison Clark</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>$59k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$4k</td><td class="y" style="text-align:center;">$55k</td></tr>
+<tr data-o="CA Charlotte" data-n="riley mitchell"><td><strong>Riley Mitchell</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>$32,708</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$0</td><td class="r" style="text-align:center;">$32,708</td></tr>
+<tr data-o="CA Chicago" data-n="connor saavedra"><td><strong>Connor Saavedra</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>$94k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$66k</td><td class="y" style="text-align:center;">$28k</td></tr>
+<tr data-o="CA Chicago" data-n="annie wolf"><td><strong>Annie Wolf</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>$79k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$35k</td><td class="y" style="text-align:center;">$44k</td></tr>
+<tr data-o="CA Chicago" data-n="baran erim"><td><strong>Baran Erim</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>$79k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$5k</td><td class="y" style="text-align:center;">$73k</td></tr>
+<tr data-o="CA Chicago" data-n="anikka koll"><td><strong>Anikka Koll</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>$79k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$18k</td><td class="y" style="text-align:center;">$61k</td></tr>
+<tr data-o="CA Chicago" data-n="owen o'malley"><td><strong>Owen O'Malley</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>$32,708</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$1,400</td><td class="r" style="text-align:center;">$31,308</td></tr>
+<tr data-o="CA Maple" data-n="liza alexanderova"><td><strong>Liza Alexanderova</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>$75k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$24k</td><td class="y" style="text-align:center;">$51k</td></tr>
+<tr data-o="CA Maple" data-n="abdullah imran"><td><strong>Abdullah Imran</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>$62k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$25k</td><td class="y" style="text-align:center;">$37k</td></tr>
+<tr data-o="CA Maple" data-n="mohammad malik"><td><strong>Mohammad Malik</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>$57k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$0</td><td class="y" style="text-align:center;">$57k</td></tr>
+<tr data-o="CA Maple" data-n="daniel ojeda"><td><strong>Daniel Ojeda</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>$59k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$10,150</td><td class="y" style="text-align:center;">$49k</td></tr>
+<tr data-o="CA Miami" data-n="emilio posada"><td><strong>Emilio Posada</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>$79k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$66,500</td><td class="y" style="text-align:center;">$12k</td></tr>
+<tr data-o="CA Miami" data-n="petro klishch"><td><strong>Petro Klishch</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>$78,501</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$13,760</td><td class="r" style="text-align:center;">$64,741</td></tr>
+<tr data-o="CA Miami" data-n="didi fuchs"><td><strong>Didi Fuchs</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>$78,501</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$23,750</td><td class="r" style="text-align:center;">$54,751</td></tr>
+<tr data-o="CA Miami" data-n="jerica cruise"><td><strong>Jerica Cruise</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Miami</td><td>$58,875</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$2,677</td><td class="r" style="text-align:center;">$56,198</td></tr>
+<tr data-o="CA Toronto" data-n="jake wayland"><td><strong>Jake Wayland</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>$66k</td><td>$0k</td><td class="r" style="text-align:center;">0%</td><td>$78k</td><td class="g" style="text-align:center;">$0k</td></tr>
+<tr data-o="CA Toronto" data-n="magdalena ganame"><td><strong>Magdalena Ganame</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>$74,518</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$21,340</td><td class="r" style="text-align:center;">$53,179</td></tr>
+<tr data-o="CA Toronto" data-n="will webster"><td><strong>Will Webster</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>$62,099</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$18,575</td><td class="r" style="text-align:center;">$43,524</td></tr>
+<tr data-o="CA Toronto" data-n="sonny policelli"><td><strong>Sonny Policelli</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>$62,099</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$50,155</td><td class="y" style="text-align:center;">$11,944</td></tr>
+<tr data-o="CA Toronto" data-n="aiden tighe"><td><strong>Aiden Tighe</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>$62,099</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$58,880</td><td class="y" style="text-align:center;">$3,219</td></tr>
+<tr data-o="CA Toronto" data-n="kristen ivanoff"><td><strong>Kristen Ivanoff</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>$62,099</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$36,938</td><td class="y" style="text-align:center;">$25,161</td></tr>
+<tr data-o="CA Vice" data-n="sammy toggas"><td><strong>Sammy Toggas</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>$78,501</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$122,699</td><td class="g" style="text-align:center;">$0</td></tr>
+<tr data-o="CA Vice" data-n="jake simone"><td><strong>Jake Simone</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>$78,501</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$100,050</td><td class="g" style="text-align:center;">$0</td></tr>
+<tr data-o="CA Vice" data-n="michelangelo robinson"><td><strong>Michelangelo Robinson</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>$78,501</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$9,000</td><td class="r" style="text-align:center;">$69,501</td></tr>
+<tr data-o="CA Vice" data-n="kayla herold"><td><strong>Kayla Herold</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>$32,708</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$7,000</td><td class="y" style="text-align:center;">$25,708</td></tr>
+<tr data-o="CA Americas GB - South" data-n="claire driscol"><td><strong>Claire Driscol</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas GB - South</td><td>$54,167</td><td>$0</td><td class="r" style="text-align:center;">0%</td><td>$2,800</td><td class="r" style="text-align:center;">$51,367</td></tr>
+<tr data-o="Growth NYC and DC" data-n="erica mcdermott"><td><strong>Erica McDermott</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth NYC and DC</td><td>$152,751</td><td>$2,754</td><td class="r" style="text-align:center;">2%</td><td>$50,511</td><td class="r" style="text-align:center;">$99,486</td></tr>
+<tr data-o="Growth Toronto" data-n="cole tishler"><td><strong>Cole Tishler</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>$83,338</td><td>$1,579</td><td class="r" style="text-align:center;">2%</td><td>$46,528</td><td class="r" style="text-align:center;">$35,231</td></tr>
+<tr data-o="Growth ATX and Chicago" data-n="patrick jensen"><td><strong>Patrick Jensen</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth ATX and Chicago</td><td>$115,749</td><td>$3,720</td><td class="r" style="text-align:center;">3%</td><td>$5,900</td><td class="r" style="text-align:center;">$106,129</td></tr>
+<tr data-o="CA Americas Commercial - West" data-n="katie pringle"><td><strong>Katie Pringle</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas Commercial - West</td><td>$129,999</td><td>$5,000</td><td class="r" style="text-align:center;">4%</td><td>$27,450</td><td class="r" style="text-align:center;">$97,549</td></tr>
+<tr data-o="Growth NYC and DC" data-n="muhammed hussain"><td><strong>Muhammed Hussain</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth NYC and DC</td><td>$152,751</td><td>$5,956</td><td class="r" style="text-align:center;">4%</td><td>$50,396</td><td class="r" style="text-align:center;">$96,399</td></tr>
+<tr data-o="Growth Toronto" data-n="hayley shortly"><td><strong>Hayley Shortly</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>$101,879</td><td>$4,142</td><td class="r" style="text-align:center;">4%</td><td>$41,287</td><td class="r" style="text-align:center;">$56,450</td></tr>
+<tr data-o="CA Americas Commercial - West" data-n="baela savioz"><td><strong>Baela Savioz</strong></td><td style="font-size:12px;color:#9ca3af;">AE Lead</td><td style="font-size:12px;color:#9ca3af;">CA Americas Commercial - West</td><td>$115,000</td><td>$4,898</td><td class="r" style="text-align:center;">4%</td><td>$55,157</td><td class="r" style="text-align:center;">$54,945</td></tr>
+<tr data-o="CA Vice" data-n="roberto silva"><td><strong>Roberto Silva</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Inbound</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>$108,538</td><td>$5,000</td><td class="r" style="text-align:center;">5%</td><td>$50,075</td><td class="r" style="text-align:center;">$53,463</td></tr>
+<tr data-o="Growth NYC and DC" data-n="katelyn essey"><td><strong>Katelyn Essey</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth NYC and DC</td><td>$141,501</td><td>$7,858</td><td class="r" style="text-align:center;">6%</td><td>$64,399</td><td class="r" style="text-align:center;">$69,244</td></tr>
+<tr data-o="Growth SMB West" data-n="doug shafer"><td><strong>Doug Shafer</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>$128,001</td><td>$8,485</td><td class="r" style="text-align:center;">7%</td><td>$64,734</td><td class="r" style="text-align:center;">$54,782</td></tr>
+<tr data-o="CA Maple" data-n="yarin gurevich"><td><strong>Yarin Gurevich</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>$74,518</td><td>$5,000</td><td class="r" style="text-align:center;">7%</td><td>$44,359</td><td class="y" style="text-align:center;">$25,160</td></tr>
+<tr data-o="Growth NYC and DC" data-n="linnhe kapner"><td><strong>Linnhe Kapner</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth NYC and DC</td><td>$115,749</td><td>$8,523</td><td class="r" style="text-align:center;">7%</td><td>$34,541</td><td class="r" style="text-align:center;">$72,686</td></tr>
+<tr data-o="Growth SMB West" data-n="trent corbin"><td><strong>Trent Corbin</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>$165,000</td><td>$13,722</td><td class="r" style="text-align:center;">8%</td><td>$29,444</td><td class="r" style="text-align:center;">$121,834</td></tr>
+<tr data-o="CA Charlotte" data-n="emily froman"><td><strong>Emily Froman</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Inbound</td><td style="font-size:12px;color:#9ca3af;">CA Charlotte</td><td>$108,538</td><td>$10,250</td><td class="r" style="text-align:center;">9%</td><td>$175,859</td><td class="g" style="text-align:center;">$0</td></tr>
+<tr data-o="Growth Miami" data-n="hannah call"><td><strong>Hannah Call</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth Miami</td><td>$141,501</td><td>$13,584</td><td class="r" style="text-align:center;">10%</td><td>$39,415</td><td class="r" style="text-align:center;">$88,502</td></tr>
+<tr data-o="Growth Toronto" data-n="layal el masri"><td><strong>Layal El Masri</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth Toronto</td><td>$83,338</td><td>$8,459</td><td class="r" style="text-align:center;">10%</td><td>$41,288</td><td class="r" style="text-align:center;">$33,591</td></tr>
+<tr data-o="Growth ATX and Chicago" data-n="peter fisher"><td><strong>Peter Fisher</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth ATX and Chicago</td><td>$152,751</td><td>$15,681</td><td class="r" style="text-align:center;">10%</td><td>$96,094</td><td class="r" style="text-align:center;">$40,976</td></tr>
+<tr data-o="CA Maple" data-n="john kim"><td><strong>John Kim</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Maple</td><td>$62,099</td><td>$6,514</td><td class="r" style="text-align:center;">10%</td><td>$18,550</td><td class="r" style="text-align:center;">$37,035</td></tr>
+<tr data-o="CA Vice" data-n="yusuf ford"><td><strong>Yusuf Ford</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Vice</td><td>$93,999</td><td>$10,000</td><td class="r" style="text-align:center;">11%</td><td>$26,500</td><td class="r" style="text-align:center;">$57,499</td></tr>
+<tr data-o="Growth SMB West" data-n="peter kent"><td><strong>Peter Kent</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>$115,749</td><td>$13,336</td><td class="r" style="text-align:center;">12%</td><td>$34,054</td><td class="r" style="text-align:center;">$68,359</td></tr>
+<tr data-o="CA Americas Commercial - East" data-n="shannon foley"><td><strong>Shannon Foley</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas Commercial - East</td><td>$129,999</td><td>$15,000</td><td class="r" style="text-align:center;">12%</td><td>$16,000</td><td class="r" style="text-align:center;">$98,999</td></tr>
+<tr data-o="Growth SMB West" data-n="bianca abbott"><td><strong>Bianca Abbott</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth SMB West</td><td>$128,001</td><td>$15,945</td><td class="r" style="text-align:center;">12%</td><td>$17,563</td><td class="r" style="text-align:center;">$94,493</td></tr>
+<tr data-o="CA Chicago" data-n="alison host"><td><strong>Alison Host</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>$93,999</td><td>$12,000</td><td class="r" style="text-align:center;">13%</td><td>$62,407</td><td class="y" style="text-align:center;">$19,592</td></tr>
+<tr data-o="Growth ATX and Chicago" data-n="meredith dicker"><td><strong>Meredith Dicker</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth ATX and Chicago</td><td>$152,751</td><td>$19,596</td><td class="r" style="text-align:center;">13%</td><td>$129,686</td><td class="y" style="text-align:center;">$3,470</td></tr>
+<tr data-o="CA Americas Commercial - East" data-n="kendrick gorodisher"><td><strong>Kendrick Gorodisher</strong></td><td style="font-size:12px;color:#9ca3af;">MM AE</td><td style="font-size:12px;color:#9ca3af;">CA Americas Commercial - East</td><td>$150,000</td><td>$20,000</td><td class="r" style="text-align:center;">13%</td><td>$28,900</td><td class="r" style="text-align:center;">$101,100</td></tr>
+<tr data-o="Growth ATX and Chicago" data-n="katrina pangilinan"><td><strong>Katrina Pangilinan</strong></td><td style="font-size:12px;color:#9ca3af;">AM</td><td style="font-size:12px;color:#9ca3af;">Growth ATX and Chicago</td><td>$166,251</td><td>$22,975</td><td class="r" style="text-align:center;">14%</td><td>$69,764</td><td class="r" style="text-align:center;">$73,512</td></tr>
+<tr data-o="CA Chicago" data-n="elle hansen"><td><strong>Elle Hansen</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Chicago</td><td>$93,999</td><td>$13,000</td><td class="r" style="text-align:center;">14%</td><td>$16,700</td><td class="r" style="text-align:center;">$64,299</td></tr>
+<tr data-o="CA Toronto" data-n="liam quinn"><td><strong>Liam Quinn</strong></td><td style="font-size:12px;color:#9ca3af;">SMB Outbound</td><td style="font-size:12px;color:#9ca3af;">CA Toronto</td><td>$62,099</td><td>$9,000</td><td class="r" style="text-align:center;">14%</td><td>$6,965</td><td class="r" style="text-align:center;">$46,134</td></tr>
+</tbody></table>
+<div class="src">Source: "Claude - New Hires" tab · AMER Weekly Analysis Google Sheet. 76 reps shown, sorted by attainment ascending.</div>
+</div>
+<script>
+function show(id,btn){
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+var _ds='',_dt='';
+function filtD(type,val){
+  if(type==='g')_ds=val; else _dt=val.toLowerCase();
+  document.querySelectorAll('#rdt tbody tr').forEach(row=>{
+    if(row.classList.contains('grp-hdr')){row.style.display='';return;}
+    var ok=(!_ds||row.dataset.seg===_ds)&&(!_dt||row.dataset.n.includes(_dt)||row.textContent.toLowerCase().includes(_dt));
+    row.style.display=ok?'':'none';
+  });
+}
+function filtO(){
+  var sel=document.getElementById('os').value;
+  var txt=document.getElementById('ot').value.toLowerCase();
+  document.querySelectorAll('#rot tbody tr').forEach(row=>{
+    if(row.dataset.h!==undefined){row.style.display=(!sel||row.dataset.h===sel)?'':'none';return;}
+    var ok=(!sel||row.dataset.o===sel)&&(!txt||row.dataset.n.includes(txt)||row.textContent.toLowerCase().includes(txt));
+    row.style.display=ok?'':'none';
+  });
+}
+function filtNH(){
+  var sel=document.getElementById('nhs').value;
+  var txt=document.getElementById('nht').value.toLowerCase();
+  document.querySelectorAll('#nht_tbl tbody tr').forEach(row=>{
+    var ok=(!sel||row.dataset.o===sel)&&(!txt||row.dataset.n.includes(txt)||row.textContent.toLowerCase().includes(txt));
+    row.style.display=ok?'':'none';
+  });
+}
+</script></body></html>
